@@ -27,7 +27,9 @@ runs:
       run: |
         set -euo pipefail
         source "${GITHUB_ACTION_PATH}/fdroid.lib.sh"
-        echo "bin=$(fdroid_install_cli)" >> "$GITHUB_OUTPUT"
+        # Assigned first: a failed hash check inside echo "$(...)" would not stop the step.
+        bin=$(fdroid_install_cli)
+        echo "bin=$bin" >> "$GITHUB_OUTPUT"
 
     - name: Work out the cache key for this repo
       shell: bash
@@ -41,7 +43,7 @@ runs:
 
     - name: Restore repo cache
       id: fdroidRepoCache
-      uses: actions/cache@v5
+      uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
       with:
         path: /home/runner/.cache/fdroidcl/cache-gob
         key: ${{ steps.fdroidRepoCacheKey.outputs.cacheKey }}
@@ -58,7 +60,7 @@ runs:
 
     - name: Restore APK cache
       id: fDroidApkCache
-      uses: actions/cache@v5
+      uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
       with:
         path: /home/runner/.cache/fdroidcl/apks
         key: ${{ steps.fdroidRepoCacheKey.outputs.cacheKey }}-${{ inputs.packageName }}

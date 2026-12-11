@@ -3,10 +3,11 @@ name: Sync to Mirrors
 permissions:
   contents: read
 
+# A new branch or tag also sends a push event, so "create" is not listed: it only started a
+# second mirror run in the same second.
 on:
   push:
   delete:
-  create:
   workflow_call:
 
 # Ensures that only one mirror task will run at a time.
@@ -18,7 +19,7 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - name: Mirror to Codeberg
-        uses: wearerequired/git-mirror-action@c44c68aebe42de49a80a8dfd557416b6a0cafdad # v1.2.0
+        uses: wearerequired/git-mirror-action@6bbc55f2f0082bca533b72dc711f7d37154d40cc # v1.3.1
         env:
           SSH_PRIVATE_KEY: ${{ secrets.ACTIONS_SSH_KEY }}
         with:

@@ -52,33 +52,78 @@ jobs:
       PERCENT: ${{ inputs.percent || '5' }}
       DRY_RUN: ${{ inputs.dry_run || 'false' }}
       PACKAGES: ${{ inputs.packages || '' }}
+      # Sentinel recorded as the issue ref on every source the sweep adds; rewritten to the
+      # opened PR's number (GH-<pr>) in "Reference the spot-check PR" below, so added sources
+      # link to the PR documenting this re-verification rather than the original submission.
+      SPOT_CHECK_ISSUE_REF: __SPOTCHECK_PR__
 
     steps:
       - name: Checkout repository
-        uses: actions/checkout@9c091bb21b7c1c1d1991bb908d89e4e9dddfe3e0 # v7.0.0
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           token: ${{ secrets.GITHUB_TOKEN }}
           ref: main
 
       - name: Set up Rust toolchain (for apkeep)
-        uses: actions-rust-lang/setup-rust-toolchain@v1
+        uses: actions-rust-lang/setup-rust-toolchain@a188e68d0fd2bd36ad51dccb2b07ba6e75105f30 # v2.0.1
         with:
           rustflags: ""
           cache: false
 
-      - name: Run spot-check re-verification
-        id: spot
+      # Each step below runs one phase of .github/scripts/spot_check_reverify.sh. The phases hand
+      # their results to each other through files in $RUNNER_TEMP/spot-check.
+      - name: Pick the packages to re-check
+        run: bash .github/scripts/spot_check_reverify.sh select
+
+      # Without Google Play credentials the Google Play step below is skipped and says so in the report.
+      - name: Install the download tools
         env:
           GPLAY_EMAIL: ${{ secrets.GPLAY_EMAIL }}
           GPLAY_AAS_TOKEN: ${{ secrets.GPLAY_AAS_TOKEN }}
-          # Authenticates GitHub release-asset downloads (Direct APK Link re-checks): anonymous
-          # downloads from shared runner IPs get rate-limited/blocked. Used by signatures_download_direct_apk.
+        run: bash .github/scripts/spot_check_reverify.sh setup
+
+      - name: Re-check Google Play
+        env:
+          GPLAY_EMAIL: ${{ secrets.GPLAY_EMAIL }}
+          GPLAY_AAS_TOKEN: ${{ secrets.GPLAY_AAS_TOKEN }}
+        run: bash .github/scripts/spot_check_reverify.sh gplay
+
+      - name: Re-check F-Droid
+        run: bash .github/scripts/spot_check_reverify.sh fdroid
+
+      - name: Re-check IzzyOnDroid
+        run: bash .github/scripts/spot_check_reverify.sh izzy
+
+      # Ubuntu's package named signify is an unrelated tool.
+      - name: Install signify and brotli (for Triplebit Apps)
+        run: sudo apt-get update && sudo apt-get install -y --no-install-recommends signify-openbsd brotli
+
+      - name: Re-check Triplebit Apps
+        run: bash .github/scripts/spot_check_reverify.sh triplebit
+
+      - name: Re-check APKPure
+        run: bash .github/scripts/spot_check_reverify.sh apkpure
+
+      - name: Re-check direct APK links
+        env:
+          # Authenticates GitHub release-asset downloads: anonymous downloads from shared runner
+          # IPs get rate-limited/blocked. Used by signatures_download_direct_apk.
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-          # Sentinel recorded as the issue ref on every source the sweep adds; rewritten to the
-          # opened PR's number (GH-<pr>) in "Reference the spot-check PR" below, so added sources
-          # link to the PR documenting this re-verification rather than the original submission.
-          SPOT_CHECK_ISSUE_REF: __SPOTCHECK_PR__
-        run: bash .github/scripts/spot_check_reverify.sh
+        run: bash .github/scripts/spot_check_reverify.sh direct
+
+      - name: Re-check custom F-Droid repos
+        run: bash .github/scripts/spot_check_reverify.sh customfdroid
+
+      # Also re-checks AppVerifier and each package's verified domain.
+      - name: Work out what to add and remove
+        run: bash .github/scripts/spot_check_reverify.sh reconcile
+
+      - name: Apply the changes to the data files (not in a dry run)
+        run: bash .github/scripts/spot_check_reverify.sh apply
+
+      - name: Write the report
+        id: spot
+        run: bash .github/scripts/spot_check_reverify.sh report
 
       - name: Prepare commit
         id: prep
@@ -185,10 +230,8 @@ jobs:
           fi
 
   # --- Post-merge: re-attest data.yml and sync mirrors --------------------------------------
-  # pr-commit-as-is is additive-only and only accepts new/* branches, so spot-check PRs (which
-  # may delete entries) are merged manually. A plain merge to main does not refresh the
-  # attestation, so we capture the merged data.yml and re-attest it here, mirroring the
-  # submission flow (merge -> capture -> sign-artifact -> sync mirrors).
+  # Spot-check PRs are merged by hand. A plain merge to main does not refresh the attestation,
+  # so we capture the merged data.yml and re-attest it here (capture -> sign-artifact).
   captureMerged:
     name: Capture merged data.yml
     if: >-
@@ -200,13 +243,13 @@ jobs:
       contents: read
     steps:
       - name: Checkout main
-        uses: actions/checkout@9c091bb21b7c1c1d1991bb908d89e4e9dddfe3e0 # v7.0.0
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: "false"
           ref: main
 
       - name: Upload merged data.yml for attestation
-        uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v7.0.1
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: database
           path: data.yml

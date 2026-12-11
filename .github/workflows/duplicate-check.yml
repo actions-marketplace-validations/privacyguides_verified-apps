@@ -13,6 +13,15 @@ jobs:
   parse:
     name: Parse Submission
     runs-on: ubuntu-latest
+    # The issue form adds Run Checks, and new-submission.yml then runs this same check. Running
+    # it here as well closed each duplicate twice, with two comments.
+    # A debug certificate report is not a submission. An app that is already in data.yml is the
+    # case it reports, so it is never a duplicate of that entry.
+    if: >-
+      ${{
+        !contains(github.event.issue.labels.*.name, 'Run Checks') &&
+        !contains(github.event.issue.labels.*.name, 'Debug Certificate')
+      }}
     outputs:
       packageName: ${{ steps.parsed.outputs.packageName }}
       packageSignature: ${{ steps.parsed.outputs.packageSignature }}
@@ -27,7 +36,7 @@ jobs:
 
     steps:
       - name: Download Repository
-        uses: actions/checkout@9c091bb21b7c1c1d1991bb908d89e4e9dddfe3e0 # v7.0.0
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: "false"
 
@@ -36,13 +45,6 @@ jobs:
         uses: ./.github/actions/parse-verification-info
         with:
           issueBody: ${{ github.event.issue.body }}
-
-      - name: Validate parsed submission
-        uses: ./.github/actions/signature-lib
-        with:
-          operation: validate-submission
-          packageName: ${{ steps.parsed.outputs.packageName }}
-          packageSignature: ${{ steps.parsed.outputs.packageSignature }}
 
       - name: Check for duplicate submission
         id: duplicateCheck
@@ -65,7 +67,7 @@ jobs:
 
     steps:
       - name: Download Repository
-        uses: actions/checkout@9c091bb21b7c1c1d1991bb908d89e4e9dddfe3e0 # v7.0.0
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: "false"
 

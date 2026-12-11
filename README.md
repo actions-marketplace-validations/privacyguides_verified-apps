@@ -4,6 +4,16 @@ Privacy Guides is building a database of Android app signing certificate hashes 
 
 **Discussions:** Please discuss anything related to this project [on the Privacy Guides forum](https://discuss.privacyguides.net/t/submit-android-apps-to-our-appverifier-database/38125).
 
+## Companion App
+
+<a href="https://privacyguides.github.io/fdroid/repo/" target="_blank">
+<img height="80" alt="Get it on F-Droid" src="https://github.com/user-attachments/assets/a32cb526-6158-4045-b686-9e03979e07d7" /></a>
+
+We have **Verified Apps** [companion app](https://github.com/privacyguides/verified-apps-android) you can install to check your apps against this database, and to easily submit new apps (see below). There are multiple download sources listed on the app's [GitHub Releases](https://github.com/privacyguides/verified-apps-android/releases) page.
+
+> [!TIP]
+> We recommend adding [our F-Droid repo](https://privacyguides.github.io/fdroid/repo) to F-Droid to install this app. This enables updates from multiple officially-run mirrors, including ones which work without DNS, and ones that work on the Tor network.
+
 ## Submissions
 
 We need you to submit any apps you have installed on your phone [in a new GitHub issue here](https://github.com/privacyguides/verified-apps/issues/new?template=app-submission.yml).
@@ -24,6 +34,7 @@ When a maintainer is ready to review a submission, we will run automated checks 
 - F-Droid Official
 - F-Droid IzzyOnDroid
 - Google Play
+- Triplebit Apps
 
 If the submitted hash matches any of the above, those results will be displayed in a new issue comment and the issue will be labeled accordingly.
 
@@ -175,10 +186,11 @@ Common values for the source `name` include:
 - `F-Droid` - Signatures we checked against the APK file in the **official** (default) F-Droid repository.
 - `F-Droid (IzzyOnDroid)` - Signatures we checked against the APK file in the [IzzyOnDroid](https://izzyondroid.org/) F-Droid repository.
 - `Google Play` - Signatures we checked against the APK file in Google Play.
+- `Triplebit Apps` - Signatures we checked against the APK file in the [Triplebit Apps](https://github.com/triplebit/AppStore) repository.
 - `HTTPS Verified Domain` - Signatures we checked against the developer's [verified domain](#domain-verification) using a [Digital Asset Links](#https-verification) (`assetlinks.json`) file.
 - `DNS Verified Domain` - Signatures we checked against the developer's [verified domain](#domain-verification) using a [DNS TXT record](#dns-verification).
 
-Additionally, we check direct links to APK files (e.g. GitHub Releases) and custom F-Droid repos (i.e. developer-run) when provided by the submitter. We will include the `link:` or `repo:` key respectively to assist others in finding where exactly the verification was obtained from if it was not one of the five well-known sources.
+Additionally, we check direct links to APK files (e.g. GitHub Releases) and custom F-Droid repos (i.e. developer-run) when provided by the submitter. We will include the `link:` or `repo:` key respectively to assist others in finding where exactly the verification was obtained from if it was not one of the well-known sources.
 
 Signatures we obtained from a direct APK link will currently always have the `name:` value set to `Direct APK Link`.
 

@@ -9,7 +9,8 @@
 #   - ADD    a source that now verifies a recorded fingerprint but isn't listed for that
 #            store yet (e.g. Google Play scannable again, or an old entry predating the
 #            domain-verification check). Only for mainstream/authoritative stores
-#            (Google Play, F-Droid, IzzyOnDroid, AppVerifier, verified domain) and only
+#            (Google Play, F-Droid, IzzyOnDroid, Triplebit Apps, AppVerifier, verified
+#            domain) and only
 #            when the current signature EXACTLY equals an existing recorded fingerprint.
 #   - DELETE a recorded source only on a definitive, LINEAGE-UNRELATED substitution: the
 #            store serves a signature that shares no certificate with the recorded fingerprint
@@ -17,10 +18,14 @@
 #            A served key that matches/overlaps the block (key-rotation lineage) is kept; a
 #            served key that matches NO recorded block, app-not-found, and download/tool errors
 #            are reported informationally and left untouched (never auto-deleted). signing-key
-#            "covered" = equal OR overlap, the same semantics as _import_common.fingerprint_covered.
+#            "covered" = equal OR overlap.
 #            A removal that empties a package surfaces as a "Package eviction" in the report/PR.
 #
 # The script only mutates the data files and writes a report; the workflow opens the PR.
+#
+# Usage: spot_check_reverify.sh [phase]
+#   The work is a sequence of phases (see "Phases" at the bottom). The workflow runs one phase
+#   per step so each has its own log and timing. With no argument every phase runs in order.
 # It reuses the existing libraries (signature extraction/compare, domain check, entry
 # merge, AppVerifier lookup) and the shared download libs, so version/path/logic live in
 # one place.
@@ -41,8 +46,6 @@
 #   ICANN_ROOT_TRUST_ANCHOR  Consumed by domains.lib.sh for the domain check (set by the workflow).
 #   GITHUB_OUTPUT,
 #   GITHUB_STEP_SUMMARY      Standard GitHub Actions sinks (optional locally).
-#   SPOT_CHECK_MOCK    Optional fixtures dir for offline tests; when set, no network/tools are
-#                      used and per-store results are read from fixture files (see README below).
 #
 set -euo pipefail
 
@@ -70,35 +73,37 @@ DOMAIN_FILE="${DOMAIN_FILE:-data-verified-domains.yml}"
 PERCENT="${PERCENT:-5}"
 DRY_RUN="${DRY_RUN:-false}"
 PACKAGES="${PACKAGES:-}"
-MOCK_DIR="${SPOT_CHECK_MOCK:-}"
 WORK="${RUNNER_TEMP:-$(mktemp -d)}/spot-check"
 mkdir -p "$WORK" "$WORK/model"
 
 FDROID_OFFICIAL_URL="https://f-droid.org/repo"
 IZZY_URL="https://apt.izzysoft.de/fdroid/repo"
+TRIPLEBIT_URL="https://apps.triplebit.org"
+TRIPLEBIT_PUBKEY="${REPO_ROOT}/.github/actions/download-triplebit/apps.0.pub"
+TRIPLEBIT_META="${WORK}/triplebit-metadata.json"
 LOOKUP_PY="${REPO_ROOT}/.github/actions/lookup-appverifier-database/lookup.py"
 
 # Canonical source names (must match data.yml exactly).
 SRC_GPLAY="Google Play"
 SRC_FDROID="F-Droid"
 SRC_IZZY="F-Droid (IzzyOnDroid)"
+SRC_TRIPLEBIT="Triplebit Apps"
 SRC_APPVERIFIER="AppVerifier"
 SRC_APKPURE="Custom (APKPure)"
 SRC_DIRECT="Direct APK Link"
 
 log() { printf '%s\n' "$*" >&2; }
 
-is_mock() { [[ -n "$MOCK_DIR" ]]; }
-
 # ---------------------------------------------------------------------------
 # Reconciliation output sinks (JSONL) + result store.
 # ---------------------------------------------------------------------------
-ADDITIONS="${WORK}/additions.jsonl"; : > "$ADDITIONS"
-DELETIONS="${WORK}/deletions.jsonl"; : > "$DELETIONS"
-INFO="${WORK}/info.jsonl"; : > "$INFO"
-DOMAIN_ADDS="${WORK}/domain-adds.jsonl"; : > "$DOMAIN_ADDS"      # ledger upserts (change-driven)
-DOMAIN_REMOVES="${WORK}/domain-removes.txt"; : > "$DOMAIN_REMOVES"  # pkgs to drop from the ledger (revocation/move)
-EVICTIONS="${WORK}/evictions.txt"; : > "$EVICTIONS"  # packages a real apply would remove entirely
+# Emptied by the select phase, then appended to by the later ones.
+ADDITIONS="${WORK}/additions.jsonl"
+DELETIONS="${WORK}/deletions.jsonl"
+INFO="${WORK}/info.jsonl"
+DOMAIN_ADDS="${WORK}/domain-adds.jsonl"      # ledger upserts (change-driven)
+DOMAIN_REMOVES="${WORK}/domain-removes.txt"  # pkgs to drop from the ledger (revocation/move)
+EVICTIONS="${WORK}/evictions.txt"            # packages a real apply would remove entirely
 
 declare -A R_STATUS R_SIG R_SHA R_DETAIL
 
@@ -189,31 +194,12 @@ _finish_apk() { # pkg apk_path
   SC_STATUS="ok"; SC_SIG="$cur"; SC_SHA="$sha"
 }
 
-# Mock store result from fixtures: <pkg>__<store>[__<fpkey>].sig / .error, else unavailable.
-mock_apk_check() { # pkg store fpkey
-  local base="${MOCK_DIR}/${1}__${2}${3:+__$3}"
-  SC_STATUS="unavailable"; SC_SIG=""; SC_SHA=""; SC_DETAIL=""
-  if [[ -f "${base}.sig" ]]; then
-    SC_SIG="$(cat "${base}.sig")"
-    SC_SHA="$(printf '%s' "$SC_SIG" | sha256sum | awk '{print $1}')"
-    SC_STATUS="ok"
-  elif [[ -f "${base}.error" ]]; then
-    SC_STATUS="error"
-  fi
-}
-
 # ---------------------------------------------------------------------------
 # AppVerifier internal-database lookup -> sets AV_FOUND, AV_ALL.
 # ---------------------------------------------------------------------------
 AV_FOUND="false"; AV_ALL=""
 appverifier_lookup() { # pkg
   AV_FOUND="false"; AV_ALL=""
-  if is_mock; then
-    if [[ -f "${MOCK_DIR}/${1}__appverifier.all" ]]; then
-      AV_FOUND="true"; AV_ALL="$(cat "${MOCK_DIR}/${1}__appverifier.all")"
-    fi
-    return 0
-  fi
   local out; out="${WORK}/av-out"
   : > "$out"
   GITHUB_OUTPUT="$out" python3 "$LOOKUP_PY" "$APPVERIFIER_DB_FILE" "$1" "" >/dev/null 2>&1 || true
@@ -242,26 +228,10 @@ appverifier_matches_fp() { # fp all
 # iff the returned block set-equals <fp>. This matches submission-time matching and avoids
 # attributing AppVerifier to a combined {A,B} block it only vouches for piecewise as {A} and {B}.
 appverifier_attests_fp() { # pkg fp
-  if is_mock; then
-    local k; k=$(fpkey "$2")
-    [[ -f "${MOCK_DIR}/${1}__appverifier__${k}.exact" ]]
-    return
-  fi
   local out blk; out="${WORK}/av-fp-out"; : > "$out"
   GITHUB_OUTPUT="$out" python3 "$LOOKUP_PY" "$APPVERIFIER_DB_FILE" "$1" "$2" >/dev/null 2>&1 || true
   blk="$(gha_out_get "$out" signature)"
   [[ -n "$blk" ]] && signatures_equal "$blk" "$2"
-}
-
-# ---------------------------------------------------------------------------
-# Domain records for a package (array JSON), or non-zero when none.
-# ---------------------------------------------------------------------------
-domain_records() { # pkg
-  if is_mock; then
-    [[ -f "${MOCK_DIR}/${1}__domain.json" ]] && cat "${MOCK_DIR}/${1}__domain.json" || return 1
-    return 0
-  fi
-  domain_find_records_for_package "$1"
 }
 
 # ---------------------------------------------------------------------------
@@ -315,8 +285,6 @@ APPVERIFIER_DB_FILE=""
 NEED_APKEEP="false"
 
 setup_tools() {
-  if is_mock; then return 0; fi
-
   if [[ -n "${GPLAY_EMAIL:-}" && -n "${GPLAY_AAS_TOKEN:-}" ]]; then
     GP_ENABLED="true"; NEED_APKEEP="true"
   else
@@ -349,12 +317,8 @@ pass_perpkg_apk() { # store source-name downloader-fn [only-if-has-source]
   local pkg apk
   for pkg in "${SELECTED[@]}"; do
     if [[ "$only_existing" == "true" ]] && ! pkg_has_source "$pkg" "$sname"; then continue; fi
-    if is_mock; then
-      mock_apk_check "$pkg" "$store" ""
-    else
-      apk="$("$fn" "$pkg")" || apk=""
-      _finish_apk "$pkg" "$apk"
-    fi
+    apk="$("$fn" "$pkg")" || apk=""
+    _finish_apk "$pkg" "$apk"
     result_set "$pkg" "$store" "" "$SC_STATUS" "$SC_SIG" "$SC_SHA" "$SC_DETAIL"
   done
 }
@@ -363,60 +327,100 @@ dl_gplay() { apkeep_download "$APKEEP_BIN" "$1" google-play "${WORK}/gp" "${GPLA
 dl_apkpure() { apkeep_download "$APKEEP_BIN" "$1" apk-pure "${WORK}/apkpure"; }
 dl_fdroid() { fdroid_download_apk "$FDROIDCL_BIN" "$1"; }
 
-run_passes() {
-  if [[ "$GP_ENABLED" == "true" ]] || is_mock; then
+pass_gplay() {
+  if [[ "$GP_ENABLED" == "true" ]]; then
     log "Pass: Google Play (${#SELECTED[@]} packages)"
     pass_perpkg_apk gplay "$SRC_GPLAY" dl_gplay false
   else
     # Make the skipped pass visible in the report rather than silently not re-checking GP.
     emit_info "(sweep)" "$SRC_GPLAY" "Google Play credentials not configured; Google Play sources were not re-checked this run"
   fi
+}
 
+pass_fdroid() {
   log "Pass: F-Droid (official)"
-  is_mock || fdroid_configure_single_repo "$FDROIDCL_BIN" "$FDROID_OFFICIAL_URL"
+  fdroid_configure_single_repo "$FDROIDCL_BIN" "$FDROID_OFFICIAL_URL"
   pass_perpkg_apk fdroid "$SRC_FDROID" dl_fdroid false
+}
 
+pass_izzy() {
   log "Pass: F-Droid (IzzyOnDroid)"
-  is_mock || fdroid_configure_single_repo "$FDROIDCL_BIN" "$IZZY_URL"
+  fdroid_configure_single_repo "$FDROIDCL_BIN" "$IZZY_URL"
   pass_perpkg_apk izzy "$SRC_IZZY" dl_fdroid false
+}
 
-  if [[ "$NEED_APKEEP" == "true" ]] || is_mock; then
+# The Triplebit steps mirror .github/actions/download-triplebit/action.yml: the metadata is
+# signify-signed, and it lists the SHA-256 of each APK, which is checked after the download.
+dl_triplebit() { # pkg -> prints the APK path
+  local pkg="$1" row vc sha dest="${WORK}/triplebit.apk"
+  row=$(jq -r --arg p "$pkg" '
+    [.packages[$p].variants // {} | .[]] | max_by(.versionCode) // empty
+    | "\(.versionCode) \(.apkHashes[.apks | index("base.apk")])"' "$TRIPLEBIT_META") || return 1
+  [[ -n "$row" ]] || return 1
+  read -r vc sha <<< "$row"
+  rm -f "$dest" "${dest}.br"
+  curl -fsSL --retry 3 --retry-delay 2 -o "${dest}.br" "${TRIPLEBIT_URL}/packages/${pkg}/${vc}/base.apk.br" || return 1
+  brotli -d -f -o "$dest" "${dest}.br" || return 1
+  if ! printf '%s  %s\n' "$sha" "$dest" | sha256sum -c >&2; then
+    log "${pkg}: Triplebit Apps APK does not match the hash in the signed metadata"; return 1
+  fi
+  printf '%s' "$dest"
+}
+
+pass_triplebit() {
+  log "Pass: Triplebit Apps"
+  local raw="${WORK}/triplebit-metadata.sjson" sig="${WORK}/triplebit-metadata.sig"
+  # The file is the JSON, a newline and a 100-character signature line: 102 bytes after the JSON.
+  # A metadata failure skips the pass (no results, so nothing is added or removed) and says so.
+  if ! curl -fsSL --retry 3 --retry-delay 2 -o "$raw" "${TRIPLEBIT_URL}/metadata.1.0.sjson" \
+    || ! head -c -102 "$raw" > "$TRIPLEBIT_META" \
+    || ! printf 'untrusted comment: signature\n%s\n' "$(tail -n 1 "$raw")" > "$sig" \
+    || ! signify-openbsd -V -p "$TRIPLEBIT_PUBKEY" -m "$TRIPLEBIT_META" -x "$sig" >&2; then
+    emit_info "(sweep)" "$SRC_TRIPLEBIT" "could not download or verify the signed metadata; Triplebit Apps sources were not re-checked this run"
+    return 0
+  fi
+  pass_perpkg_apk triplebit "$SRC_TRIPLEBIT" dl_triplebit false
+}
+
+pass_apkpure() {
+  if [[ "$NEED_APKEEP" == "true" ]]; then
     log "Pass: APKPure (recorded sources only)"
     pass_perpkg_apk apkpure "$SRC_APKPURE" dl_apkpure true
   fi
+}
 
+pass_direct() {
   log "Pass: Direct APK Link (recorded sources only)"
   local pkg i fp k link dest rc
   for pkg in "${SELECTED[@]}"; do
     while IFS= read -r i; do
       [[ -z "$i" ]] && continue
       fp=$(model_fp "$pkg" "$i"); k=$(fpkey "$fp")
-      if is_mock; then
-        mock_apk_check "$pkg" direct "$k"
+      link=$(model_link "$pkg" "$i" "$SRC_DIRECT")
+      dest="${WORK}/direct.apk"
+      SC_STATUS="unavailable"; SC_SIG=""; SC_SHA=""; SC_DETAIL=""
+      # Note: the helper's stderr (HTTP status) is intentionally NOT suppressed, so download
+      # failures are diagnosable in the job log instead of vanishing behind a vague note.
+      if [[ -z "$link" ]]; then
+        SC_DETAIL="no direct link recorded"
+      elif signatures_download_direct_apk "$link" "$dest"; then
+        _finish_apk "$pkg" "$dest"
       else
-        link=$(model_link "$pkg" "$i" "$SRC_DIRECT")
-        dest="${WORK}/direct.apk"
-        SC_STATUS="unavailable"; SC_SIG=""; SC_SHA=""; SC_DETAIL=""
-        # Note: the helper's stderr (HTTP status) is intentionally NOT suppressed, so download
-        # failures are diagnosable in the job log instead of vanishing behind a vague note.
-        if [[ -z "$link" ]]; then
-          SC_DETAIL="no direct link recorded"
-        elif signatures_download_direct_apk "$link" "$dest"; then
-          _finish_apk "$pkg" "$dest"
+        rc=$?
+        if [[ "$rc" == "22" ]]; then
+          SC_DETAIL="download failed (HTTP error / rate-limited)"
         else
-          rc=$?
-          if [[ "$rc" == "22" ]]; then
-            SC_DETAIL="download failed (HTTP error / rate-limited)"
-          else
-            SC_DETAIL="downloaded file was not an APK"
-          fi
+          SC_DETAIL="downloaded file was not an APK"
         fi
       fi
       result_set "$pkg" direct "$k" "$SC_STATUS" "$SC_SIG" "$SC_SHA" "$SC_DETAIL"
     done < <(model_direct_indices "$pkg")
   done
+}
 
+pass_customfdroid() {
   log "Pass: custom F-Droid repos (recorded sources only)"
+  local pkg i fp k name r p kk nm
   # Collect tuples then group by repo URL so each custom index is fetched once.
   local tuples="${WORK}/custom-fdroid.tsv"; : > "$tuples"
   for pkg in "${SELECTED[@]}"; do
@@ -434,15 +438,11 @@ run_passes() {
     local repo
     while IFS= read -r repo; do
       [[ -z "$repo" ]] && continue
-      is_mock || fdroid_configure_single_repo "$FDROIDCL_BIN" "$repo"
+      fdroid_configure_single_repo "$FDROIDCL_BIN" "$repo"
       while IFS=$'\t' read -r r p kk nm; do
         [[ "$r" == "$repo" ]] || continue
-        if is_mock; then
-          mock_apk_check "$p" customfdroid "${kk}|${nm}"
-        else
-          local apk; apk="$(dl_fdroid "$p")" || apk=""
-          _finish_apk "$p" "$apk"
-        fi
+        local apk; apk="$(dl_fdroid "$p")" || apk=""
+        _finish_apk "$p" "$apk"
         result_set "$p" customfdroid "${kk}|${nm}" "$SC_STATUS" "$SC_SIG" "$SC_SHA" "$SC_DETAIL"
       done < "$tuples"
     done < <(cut -f1 "$tuples" | sort -u)
@@ -466,7 +466,8 @@ sig_recognized_for_pkg() { # pkg sig
   return 1
 }
 
-# Per-package store with one current signature (Google Play, F-Droid, IzzyOnDroid, APKPure).
+# Per-package store with one current signature (Google Play, F-Droid, IzzyOnDroid, Triplebit
+# Apps, APKPure).
 reconcile_perpkg() { # pkg store sname allow_add
   local pkg="$1" store="$2" sname="$3" allow_add="$4"
   local st has_src; st=$(result_status "$pkg" "$store" "")
@@ -482,10 +483,9 @@ reconcile_perpkg() { # pkg store sname allow_add
     # A store serves ONE signature. Classify each recorded block by whether the served set is the
     # SAME signing identity: equal, OR sharing >=1 certificate (a key-rotation lineage — apksigner
     # reports the whole lineage, so a base block and its rotated superset each "cover" the other).
-    # covered[i]=1 marks blocks the store still attests; those are never deletion candidates. This
-    # mirrors the repo's existing fingerprint_covered() = equal OR overlap semantics
-    # (.github/scripts/_import_common.py). Strict set-equality here wrongly split lineage pairs and
-    # could evict a legitimate block (verified live on com.fidelity.android) — do NOT reintroduce it.
+    # covered[i]=1 marks blocks the store still attests; those are never deletion candidates.
+    # Strict set-equality here wrongly split lineage pairs and could evict a legitimate block
+    # (verified live on com.fidelity.android) — do NOT reintroduce it.
     local -a covered=()
     for ((i = 0; i < n; i++)); do
       fp=$(model_fp "$pkg" "$i")
@@ -642,7 +642,7 @@ _emit_domain_upsert() { # pkg domain method issue auth_json fps_json
 reconcile_domain() { # pkg
   local pkg="$1" recs auth amethod adsrc n i fp srcname any_vouched=0
   local domain ddfps lissue li cur_row cur_domain cur_method cur_fps cur_dnssec adnssec dnssec_drift
-  recs=$(domain_records "$pkg") || recs=""
+  recs=$(domain_find_records_for_package "$pkg") || recs=""
   if [[ -z "$recs" ]]; then
     if pkg_has_source "$pkg" "HTTPS Verified Domain" || pkg_has_source "$pkg" "DNS Verified Domain"; then
       emit_info "$pkg" "Verified Domain" "no current domain verification record found; left as-is"
@@ -730,6 +730,7 @@ reconcile() {
     reconcile_perpkg "$pkg" gplay "$SRC_GPLAY" true
     reconcile_perpkg "$pkg" fdroid "$SRC_FDROID" true
     reconcile_perpkg "$pkg" izzy "$SRC_IZZY" true
+    reconcile_perpkg "$pkg" triplebit "$SRC_TRIPLEBIT" true
     reconcile_perpkg "$pkg" apkpure "$SRC_APKPURE" false
     reconcile_direct "$pkg"
     reconcile_customfdroid "$pkg"
@@ -931,36 +932,92 @@ report() {
 }
 
 # ---------------------------------------------------------------------------
-# Main.
+# Phases.
+#
+# Run as separate steps, each phase is its own process, so what one phase learns has to be
+# written down for the next: the JSONL sinks above, the models in $WORK/model, and state.sh
+# (the package list, the per-store results and the tool paths).
 # ---------------------------------------------------------------------------
+PHASES=(select setup gplay fdroid izzy triplebit apkpure direct customfdroid reconcile apply report)
+STATE="${WORK}/state.sh"
 SELECTED=()
-select_packages
-if [[ "${#SELECTED[@]}" -eq 0 ]]; then
-  log "No packages selected (percent=${PERCENT}); nothing to do."
-  [[ -n "${GITHUB_OUTPUT:-}" ]] && printf 'hasChanges=false\nselected=0\n' >> "$GITHUB_OUTPUT"
-  exit 0
-fi
-write_models
-if [[ "${#SELECTED[@]}" -eq 0 ]]; then
-  log "No selected packages resolved in ${DATA_FILE}; nothing to do."
-  [[ -n "${GITHUB_OUTPUT:-}" ]] && printf 'hasChanges=false\nselected=0\n' >> "$GITHUB_OUTPUT"
-  exit 0
-fi
 
-log "Selected ${#SELECTED[@]} package(s) for spot-check re-verification."
-setup_tools
-run_passes
-reconcile
-LEDGER_CHECKED=$(date -u +%Y-%m-%dT%H:%M:%SZ)  # pin once so sim + real ledger apply stamp the same `checked`
-compute_evictions       # before any mutation, so dry-run and live both report full-package removals
-compute_ledger_changes  # detect ledger-only changes so hasChanges/report reflect them
+save_state() {
+  declare -p SELECTED R_STATUS R_SIG R_SHA R_DETAIL PERCENT GP_ENABLED NEED_APKEEP APKEEP_BIN \
+    FDROIDCL_BIN APPVERIFIER_DB_FILE LEDGER_CHANGED LEDGER_DIFF LEDGER_CHECKED > "$STATE"
+}
 
-if [[ "$DRY_RUN" == "true" ]]; then
-  log "DRY_RUN=true; computed changes but not mutating data files."
-else
+phase_select() {
+  : > "$ADDITIONS"; : > "$DELETIONS"; : > "$INFO"
+  : > "$DOMAIN_ADDS"; : > "$DOMAIN_REMOVES"; : > "$EVICTIONS"
+  select_packages
+  if [[ "${#SELECTED[@]}" -eq 0 ]]; then
+    log "No packages selected (percent=${PERCENT}); nothing to do."
+    return 0
+  fi
+  write_models
+  if [[ "${#SELECTED[@]}" -eq 0 ]]; then
+    log "No selected packages resolved in ${DATA_FILE}; nothing to do."
+    return 0
+  fi
+  log "Selected ${#SELECTED[@]} package(s) for spot-check re-verification."
+}
+
+phase_reconcile() {
+  reconcile
+  LEDGER_CHECKED=$(date -u +%Y-%m-%dT%H:%M:%SZ)  # pin once so sim + real ledger apply stamp the same `checked`
+  compute_evictions       # before any mutation, so dry-run and live both report full-package removals
+  compute_ledger_changes  # detect ledger-only changes so hasChanges/report reflect them
+}
+
+phase_apply() {
+  if [[ "$DRY_RUN" == "true" ]]; then
+    log "DRY_RUN=true; computed changes but not mutating data files."
+    return 0
+  fi
   apply_additions
   apply_domain_ledger
   apply_deletions
-fi
+}
 
-report
+run_phase() {
+  if [[ "$1" != "select" && "${#SELECTED[@]}" -eq 0 ]]; then
+    # Nothing was selected, so there is nothing to check, change or report.
+    if [[ "$1" == "report" && -n "${GITHUB_OUTPUT:-}" ]]; then
+      printf 'hasChanges=false\nselected=0\n' >> "$GITHUB_OUTPUT"
+    fi
+    return 0
+  fi
+  case "$1" in
+    select) phase_select ;;
+    setup) setup_tools ;;
+    gplay) pass_gplay ;;
+    fdroid) pass_fdroid ;;
+    izzy) pass_izzy ;;
+    triplebit) pass_triplebit ;;
+    apkpure) pass_apkpure ;;
+    direct) pass_direct ;;
+    customfdroid) pass_customfdroid ;;
+    reconcile) phase_reconcile ;;
+    apply) phase_apply ;;
+    report) report ;;
+  esac
+}
+
+if [[ $# -eq 0 ]]; then
+  for phase in "${PHASES[@]}"; do run_phase "$phase"; done
+else
+  if [[ " ${PHASES[*]} " != *" $1 "* ]]; then
+    log "Unknown phase '$1' (expected one of: ${PHASES[*]})."; exit 1
+  fi
+  if [[ "$1" != "select" ]]; then
+    if [[ ! -f "$STATE" ]]; then
+      log "No saved state in ${WORK}; run the select phase first."; exit 1
+    fi
+    # Top level on purpose: sourced inside a function, the arrays would be local to it.
+    # shellcheck source=/dev/null
+    source "$STATE"
+  fi
+  run_phase "$1"
+  save_state
+fi

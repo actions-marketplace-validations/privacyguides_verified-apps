@@ -2,9 +2,9 @@ name: Sync Release to Codeberg
 
 on:
   release:
+    # "released" fires together with "published" and only started a second, identical run.
     types:
       - published
-      - released
       - edited
   workflow_dispatch:
     inputs:
@@ -45,7 +45,7 @@ jobs:
           fi
 
       - name: Download the Codeberg helpers
-        uses: actions/checkout@9c091bb21b7c1c1d1991bb908d89e4e9dddfe3e0 # v7.0.0
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: "false"
           sparse-checkout: |
@@ -124,7 +124,7 @@ jobs:
           gh release download "$RELEASE_TAG" --repo "$GH_REPO" --dir release-assets --clobber \
             || echo "No downloadable assets on the GitHub release; nothing to upload."
 
-      - name: Upload the assets Codeberg does not have yet
+      - name: List the assets Codeberg already has
         if: steps.release.outputs.draft != 'true'
         env:
           CB_SYNC_TOKEN: ${{ secrets.CB_SYNC_TOKEN }}
@@ -139,13 +139,20 @@ jobs:
             printf '%s\n' "$response" >&2
             exit 1
           fi
-          existing_names=$(printf '%s' "$response" | sed '$d' | jq -r '.[].name')
+          printf '%s' "$response" | sed '$d' | jq -r '.[].name' > "${RUNNER_TEMP}/codeberg-assets.txt"
 
+      - name: Upload the assets Codeberg does not have yet
+        if: steps.release.outputs.draft != 'true'
+        env:
+          CB_SYNC_TOKEN: ${{ secrets.CB_SYNC_TOKEN }}
+          RELEASE_ID: ${{ steps.find.outputs.id || steps.create.outputs.id }}
+        run: |
+          set -euo pipefail
           shopt -s nullglob
           for file in release-assets/*; do
             [[ -f "$file" ]] || continue
             name=$(basename "$file")
-            if grep -Fxq -- "$name" <<< "$existing_names"; then
+            if grep -Fxq -- "$name" "${RUNNER_TEMP}/codeberg-assets.txt"; then
               echo "Skipping $name: already attached to the Codeberg release."
               continue
             fi

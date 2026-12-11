@@ -570,7 +570,7 @@ signatures_sync_codeberg_issue_labels() {
 #
 # Echoes the pushed commit SHA on success (return 0). Returns 3 when the delta yields no change
 # against the current tip (nothing to commit, e.g. another run already added it). Returns 1 on
-# delta failure or exhausted retries.
+# delta failure or exhausted retries. Workflows call it through submission_commit_to_main.
 #
 # Usage: submission_cas_commit_push <apply_fn> <ref> <message_file> <author> <files> [max_attempts]
 submission_cas_commit_push() {
@@ -620,6 +620,32 @@ submission_cas_commit_push() {
 
   echo "CAS: exhausted ${max} attempts pushing to ${ref}" >&2
   return 1
+}
+
+# Commit the caller's delta to main as the Privacy Guides bot, signed with $SSH_KEY, and report
+# the outcome as the step output commitSha (empty when main already has the change). The
+# workflow steps that write to main call this with their own apply function, so the signing
+# set-up and the meaning of each return code live in one place.
+# Usage: submission_commit_to_main <apply_fn> <message_file> <author>
+submission_commit_to_main() {
+  local apply_fn="$1" msg_file="$2" author="$3" key_file sha rc=0
+
+  key_file=$(submission_configure_git_signing "$SSH_KEY")
+  sha=$(submission_cas_commit_push "$apply_fn" main "$msg_file" "$author" \
+    $'data.yml\ndata-verified-domains.yml') || rc=$?
+  rm -f "$key_file"
+
+  case "$rc" in
+    0) echo "commitSha=$sha" >> "$GITHUB_OUTPUT" ;;
+    3)
+      echo "commitSha=" >> "$GITHUB_OUTPUT"
+      echo "main already has this change; nothing to commit."
+      ;;
+    *)
+      echo "CAS commit to main failed (rc=$rc)" >&2
+      return 1
+      ;;
+  esac
 }
 
 # Configure git identity + SSH commit signing as the Privacy Guides bot (the same identity
@@ -1028,23 +1054,6 @@ signatures_fdroid_repo_host_from_url() {
   printf '%s\n' "$host"
 }
 
-signatures_fdroid_source_label() {
-  local repo_name="$1"
-
-  if [[ "$repo_name" == "F-Droid" ]]; then
-    printf 'F-Droid\n'
-  else
-    printf 'F-Droid (%s)\n' "$repo_name"
-  fi
-}
-
-signatures_is_known_fdroid_matrix_repo() {
-  case "$1" in
-    F-Droid | IzzyOnDroid) return 0 ;;
-    *) return 1 ;;
-  esac
-}
-
 append_fingerprint_tokens() {
   local line="$1"
   local token
@@ -1347,11 +1356,61 @@ _submission_assemble_entry_from_proposals() {
   rm -f "$entry_json"
 }
 
-# Build a single package entry (schema 4: fingerprint groups with sources[]) from store matches.
+# Print one JSON row per source result file in <dir> (written by the write-source-result
+# action), in the order the results table lists them. A file exists only for a source that had
+# the app. This is the one place that says how each source is named in the table, which label a
+# match adds, whether it counts as a store, and what its data.yml source is called.
+# Usage: submission_source_rows <dir> <user_sig>
+submission_source_rows() {
+  local dir="$1" user_sig="$2" file equal
+  [[ -d "$dir" ]] || return 0
+  while IFS= read -r file; do
+    equal=false
+    if signatures_equal "$(jq -r '.signature // ""' "$file")" "$user_sig"; then
+      equal=true
+    fi
+    jq -c --argjson equal "$equal" '
+      (.repoName // "") as $repo
+      | ({
+          fdroid: (
+            if $repo == "F-Droid" then
+              {order: 10, name: "F-Droid (F-Droid)", label: "Match F-Droid", store: true, sourceName: "F-Droid"}
+            elif $repo == "IzzyOnDroid" then
+              {order: 11, name: "F-Droid (IzzyOnDroid)", label: "Match IzzyOnDroid", store: true, sourceName: "F-Droid (IzzyOnDroid)"}
+            else
+              # A repo the submitter named is not a store, same as a direct APK link.
+              {order: 12, name: "F-Droid (\($repo))", label: "", store: false, sourceName: "F-Droid (\($repo))"}
+            end
+          ),
+          gplay: {order: 20, name: "Google Play", label: "Match Play", store: true, sourceName: "Google Play"},
+          triplebit: {order: 25, name: "Triplebit Apps", label: "Match Triplebit Apps", store: true, sourceName: "Triplebit Apps"},
+          apkpure: {order: 30, name: "APKPure", label: "Match APKPure", store: true, sourceName: "Custom (APKPure)"},
+          appverifier: {order: 40, name: "AppVerifier", label: "Match Appverifier", store: false, sourceName: "AppVerifier"},
+          direct: {order: 50, name: "Direct APK Link", label: "", store: false, sourceName: "Direct APK Link"}
+        }[.source]) as $kind
+      | select($kind != null)
+      | $kind + {
+          equal: $equal,
+          match: (.match // ""),
+          packageName: (.packageName // ""),
+          signature: (.signature // ""),
+          infoNote: (.infoNote // ""),
+          storeSigned: (.storeSignedMatch == true),
+          apkSha256: (.apkSha256 // ""),
+          apkLink: (.apkLink // ""),
+          apkRepo: (.apkRepo // "")
+        }
+    ' "$file"
+  done < <(find "$dir" -type f -name '*.json' | sort) | jq -sc 'sort_by(.order)[]'
+}
+
+# Build a single package entry (schema 4: fingerprint groups with sources[]) from the sources
+# that matched: the result files in SOURCE_RESULTS_DIR, plus the package's verified domain.
+# Reads PACKAGE, USER_SIG, ISSUE or SUBMISSION_ISSUE_REF, SOURCE_RESULTS_DIR, and
+# DOMAIN_VERIFIED_SIG / DOMAIN_VERIFIED_METHOD. Returns 1 when nothing matched.
 submission_build_entry_file() {
   local entry_file="$1"
-  local user_sig fp_block store_sig repo_name fdroid_source proposals_file
-  local apk_sha apk_link apk_repo submission_issue_ref
+  local user_sig proposals_file submission_issue_ref row
 
   user_sig="$(signatures_format_block "$USER_SIG")"
   proposals_file="$(mktemp)"
@@ -1362,63 +1421,20 @@ submission_build_entry_file() {
     submission_issue_ref=$(signatures_github_issue_ref "$ISSUE")
   fi
 
-  _submission_add_source() {
-    local fp="$1"
-    local name="$2"
-    local sha="${3-}"
-    local link="${4-}"
-    local repo="${5-}"
-    _submission_add_proposal "$proposals_file" "$fp" "$name" "$submission_issue_ref" "$sha" "$link" "$repo"
-  }
+  while IFS= read -r row; do
+    [[ -z "$row" ]] && continue
+    _submission_add_proposal "$proposals_file" \
+      "$(signatures_format_block "$(jq -r '.signature' <<< "$row")")" \
+      "$(jq -r '.sourceName' <<< "$row")" "$submission_issue_ref" \
+      "$(jq -r '.apkSha256' <<< "$row")" "$(jq -r '.apkLink' <<< "$row")" "$(jq -r '.apkRepo' <<< "$row")"
+  done < <(submission_source_rows "${SOURCE_RESULTS_DIR:-}" "$user_sig" | jq -c 'select(.equal)')
 
-  if [[ -n "${SUBMITTER_SOURCE:-}" ]]; then
-    _submission_add_source "$user_sig" "$SUBMITTER_SOURCE"
-    _submission_assemble_entry_from_proposals "$proposals_file" "$entry_file" "$PACKAGE"
-    rm -f "$proposals_file"
-    return 0
-  fi
-
-  if [[ -n "${FDROID_RESULTS_DIR:-}" && -d "$FDROID_RESULTS_DIR" ]]; then
-    while IFS= read -r result_file; do
-      [[ -z "$result_file" ]] && continue
-      [[ "$(jq -r '.found' "$result_file")" != "true" ]] && continue
-      repo_name=$(jq -r '.repoName' "$result_file")
-      store_sig=$(jq -r '.signature' "$result_file")
-      apk_sha=$(jq -r '.apkSha256 // ""' "$result_file")
-      if signatures_equal "$store_sig" "$user_sig"; then
-        apk_link=""
-        apk_repo=""
-        fdroid_source=$(signatures_fdroid_source_label "$repo_name")
-        if ! signatures_is_known_fdroid_matrix_repo "$repo_name"; then
-          apk_repo="${CUSTOM_FDROID_REPO_URL:-}"
-          apk_sha="${apk_sha:-${CUSTOM_FDROID_APK_SHA256:-}}"
-        fi
-        fp_block="$(signatures_format_block "$store_sig")"
-        _submission_add_source "$fp_block" "$fdroid_source" "$apk_sha" "$apk_link" "$apk_repo"
-      fi
-    done < <(find "$FDROID_RESULTS_DIR" -type f -name '*.json' 2>/dev/null | sort)
-  fi
-  if [[ -n "${GPLAY_SIG:-}" ]] && signatures_equal "$GPLAY_SIG" "$user_sig"; then
-    fp_block="$(signatures_format_block "$GPLAY_SIG")"
-    _submission_add_source "$fp_block" "Google Play" "${GPLAY_APK_SHA256:-}"
-  fi
-  if [[ -n "${APKPURE_SIG:-}" ]] && signatures_equal "$APKPURE_SIG" "$user_sig"; then
-    fp_block="$(signatures_format_block "$APKPURE_SIG")"
-    _submission_add_source "$fp_block" "Custom (APKPure)" "${APKPURE_APK_SHA256:-}"
-  fi
-  if [[ -n "${APPVERIFIER_SIG:-}" ]] && signatures_equal "$APPVERIFIER_SIG" "$user_sig"; then
-    fp_block="$(signatures_format_block "$APPVERIFIER_SIG")"
-    _submission_add_source "$fp_block" "AppVerifier"
-  fi
-  if [[ -n "${DIRECT_SIG:-}" ]] && signatures_equal "$DIRECT_SIG" "$user_sig"; then
-    fp_block="$(signatures_format_block "$DIRECT_SIG")"
-    _submission_add_source "$fp_block" "Direct APK Link" "${DIRECT_APK_SHA256:-}" "${DIRECT_APK_URL:-}"
-  fi
   # A signing key vouched for by the package's own verified domain qualifies on its own,
   # even when no app store matched the submission. DOMAIN_VERIFIED_METHOD (https/dns)
   # selects the method-specific source label.
   if [[ -n "${DOMAIN_VERIFIED_SIG:-}" ]] && signatures_equal "$DOMAIN_VERIFIED_SIG" "$user_sig"; then
-    _submission_add_source "$user_sig" "$(domain_source_name "${DOMAIN_VERIFIED_METHOD:-https}")"
+    _submission_add_proposal "$proposals_file" "$user_sig" \
+      "$(domain_source_name "${DOMAIN_VERIFIED_METHOD:-https}")" "$submission_issue_ref"
   fi
 
   if [[ ! -s "$proposals_file" ]]; then
@@ -1487,39 +1503,6 @@ signatures_prune_empty() {
   [[ -f "$data_file" && -s "$data_file" ]] || return 0
   yq -i '(.packages[].signature) |= map(select((.sources // []) | length > 0))' "$data_file"
   yq -i '.packages |= map(select((.signature // []) | length > 0))' "$data_file"
-}
-
-# Merge into <dest_data> every package whose stanza in <src_data> is new or differs from <dest_data>
-submission_merge_data_delta() {
-  local src="$1" dest="$2"
-  local src_json dest_json changed pkg entry merged=0
-
-  src_json=$(yq -o=json -I0 '[.packages[]?]' "$src" 2>/dev/null) || src_json="[]"
-  [[ -n "$src_json" ]] || src_json="[]"
-  if [[ -f "$dest" && -s "$dest" ]]; then
-    dest_json=$(yq -o=json -I0 '[.packages[]?]' "$dest" 2>/dev/null) || dest_json="[]"
-  else
-    dest_json="[]"
-  fi
-  [[ -n "$dest_json" ]] || dest_json="[]"
-
-  # Package names present in src whose stanza is absent from / differs from dest (jq compares
-  # objects by content, key-order-insensitive).
-  changed=$(jq -rn --argjson a "$dest_json" --argjson b "$src_json" '
-    ($a | map({key: .package, value: .}) | from_entries) as $A
-    | $b[] | select(. != ($A[.package] // null)) | .package')
-
-  while IFS= read -r pkg; do
-    [[ -z "$pkg" ]] && continue
-    export _SMD_PKG="$pkg"
-    entry="$(mktemp)"
-    yq -o=yaml '.packages[] | select(.package == strenv(_SMD_PKG))' "$src" > "$entry"
-    submission_merge_entry_into_data_yml "$entry" "$dest"
-    rm -f "$entry"
-    merged=$((merged + 1))
-  done <<< "$changed"
-
-  printf '%s' "$merged"
 }
 
 # Write one package stanza as it appears under packages: in data.yml.
