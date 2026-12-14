@@ -3856,6 +3856,12 @@ packages:
               sha256: 39ea7ec2164940835eeb388b057b923bab822727c256b546f3b9d8ff14eb429b
   - package: com.apk.editor
     signature:
+      - fingerprint: 56:E9:3D:3A:05:84:28:C4:F7:0E:CF:3D:49:06:7E:25:D2:D5:1E:16:BB:94:68:3D:B5:45:A2:64:8F:3F:03:1F
+        sources:
+          - name: F-Droid
+            issue: GH-9746
+            apk:
+              sha256: 543b356b2b540a93ce6f5486ced1f0b3f971c820f32e3a2d43c2d1538fb45e08
       - fingerprint: B4:A4:ED:79:C2:8A:F4:44:B0:B0:9E:01:2C:88:E4:B2:07:B3:93:31:07:07:D4:B9:BB:41:8D:29:61:11:9C:46
         sources:
           - name: Direct APK Link
@@ -9610,6 +9616,14 @@ packages:
               sha256: 36bc747c6b4c1042557a640d9f7bfd4533bb28fafb02f57f6fdec8f84ebc7226
           - name: HTTPS Verified Domain
             issue: GH-8334
+  - package: com.ghostshippublishing.deeprockgalacticsurvivor
+    signature:
+      - fingerprint: 2B:4E:C0:0F:F7:58:52:61:DB:F0:D8:20:C7:CE:28:41:CC:1C:12:CD:CA:CB:04:22:51:A3:CE:55:09:F6:6A:CB
+        sources:
+          - name: Google Play
+            issue: GH-9767
+            apk:
+              sha256: 050d746b04359ddc8450cab566d9593c636f1b7287f1d8208fffa31c65462fa8
   - package: com.ghostsq.commander
     signature:
       - fingerprint: 42:B1:74:15:42:B9:B8:E2:2D:4F:0F:03:36:C9:68:8D:3B:69:5E:EF:1D:79:13:51:35:D5:39:52:1D:7E:8A:20
@@ -17016,6 +17030,14 @@ packages:
             issue: GH-2315
             apk:
               sha256: 44a1b28a06a5187a48f9e6a8ebe4ad9f9cca2a0453adbaf4d3913a8399f030f3
+  - package: com.pentagranm.app
+    signature:
+      - fingerprint: 1C:39:22:0A:EE:DE:F3:06:67:EA:2F:E1:A8:D3:23:57:B1:A4:6E:A5:73:AF:DD:AF:46:95:CF:64:52:31:22:FD
+        sources:
+          - name: Google Play
+            issue: GH-9713
+            apk:
+              sha256: ef836712b5cc13d4f9c00e1ee5e0dc820ebe738801899a99c891fc5f9561cc14
   - package: com.pep1lo.bakerspercentagecalculator
     signature:
       - fingerprint: 76:9A:0F:A3:6F:E7:26:AA:D5:10:E0:B5:C5:7D:F3:F0:01:68:56:07:64:86:16:7F:79:FC:97:F7:93:1A:94:FF
@@ -18991,6 +19013,14 @@ packages:
             issue: GH-964
             apk:
               sha256: ee41d15a2d19c5332b2cb9243dbf63313fa8d072a4ee5f9d40cbb1f3ff4757dc
+  - package: com.sec.android.app.sbrowser
+    signature:
+      - fingerprint: 34:DF:0E:7A:9F:1C:F1:89:2E:45:C0:56:B4:97:3C:D8:1C:CF:14:8A:40:50:D1:1A:EA:4A:C5:A6:5F:90:0A:42
+        sources:
+          - name: Google Play
+            issue: GH-9711
+            apk:
+              sha256: 7e0a2d9b02f6fc4f0d86aab894d6741a644cb17027415a2f94d4e8e6fba4e396
   - package: com.sec.android.app.shealth
     signature:
       - fingerprint: B9:A4:2D:D5:FC:4E:05:48:89:AE:41:27:A6:27:4C:EC:64:E7:5C:41:73:3D:42:F5:99:1E:70:19:F9:EA:5C:AF
@@ -24281,6 +24311,14 @@ packages:
             issue: GH-849
             apk:
               sha256: 019e5b21c62c54424f0e38d77017e6086123fd3748261e809b35a65caaf45917
+  - package: de.jurihock.voicesmith
+    signature:
+      - fingerprint: 2C:6B:7F:1D:10:6C:6F:63:2B:DD:0E:D6:04:66:35:07:05:B7:D0:60:4F:CC:62:EC:A4:46:64:2F:65:9F:A1:B7
+        sources:
+          - name: F-Droid
+            issue: GH-9699
+            apk:
+              sha256: 2a3fe5f5aeeb41dce59bc5241344fd4005e5c041804231df559c27d9b1354f2f
   - package: de.k3b.android.intentintercept
     signature:
       - fingerprint: 4F:1A:66:AA:11:34:F1:E2:3A:62:FE:A3:94:4A:AE:83:8E:EB:64:D2:23:23:98:91:2A:D5:49:EA:C7:65:45:F2
@@ -24291,6 +24329,12 @@ packages:
               sha256: 9b03c0a44d3e6f55580e035abb3f9086c79f199208012cf51c0b1ff512fb8907
   - package: de.kaffeemitkoffein.imagepipe
     signature:
+      - fingerprint: 36:91:F6:EF:66:DB:E3:F7:97:11:84:D3:BB:BC:F2:25:25:44:5B:41:58:AA:63:32:16:34:71:DB:4C:3B:F6:10
+        sources:
+          - name: F-Droid
+            issue: GH-9749
+            apk:
+              sha256: 7967bc32210508dc6a71494c80f04fd947a5317d7b18e01b920503d59a4a4d7c
       - fingerprint: 54:B3:C1:46:F2:C9:CC:D1:FE:23:17:13:20:51:7E:2A:AD:96:66:79:8D:38:3C:52:33:2F:FF:99:40:0A:79:6E
         sources:
           - name: F-Droid (IzzyOnDroid)
@@ -28146,6 +28190,16 @@ packages:
               sha256: b96367f7c2011bf0181474fe23df2055f86eee40776909bb0f7fd0bd94102cb6
           - name: HTTPS Verified Domain
             issue: GH-6882
+  - package: io.enpass.app
+    signature:
+      - fingerprint: |-
+          02:3E:FD:47:87:B8:97:82:F0:B1:14:37:F6:F0:33:65:E0:5C:EE:95:E2:38:0C:99:85:35:65:BC:82:C5:30:F9
+          DE:69:BD:E3:F3:48:72:9F:71:8C:9D:81:4F:B8:25:10:B6:19:5D:B0:BF:74:F0:AD:ED:86:82:49:C0:EC:20:6C
+        sources:
+          - name: Google Play
+            issue: GH-9692
+            apk:
+              sha256: fcdc75940d584e133b47e99238648c2122283d47355a105fb2482a81856ebd97
   - package: io.ente.auth
     signature:
       - fingerprint: BF:54:52:86:32:81:D8:1B:FF:CD:F8:55:03:20:CA:2A:30:08:44:54:1B:EF:5C:48:59:B0:66:C2:30:5C:63:52
@@ -32942,6 +32996,14 @@ packages:
             issue: GH-7363
             apk:
               sha256: fac05c01c87388e5cdc147fcbbf6f4633cd05de546af6013f420f5bf0343538b
+  - package: org.bepass.oblivion
+    signature:
+      - fingerprint: C5:8B:45:EA:F7:1A:46:55:F1:70:17:3B:D6:14:E1:52:49:A9:47:5D:E6:F3:96:9F:BF:0E:A7:41:CE:2B:03:C5
+        sources:
+          - name: Google Play
+            issue: GH-9723
+            apk:
+              sha256: 513b515682b9dc7eee0eb82098b32023a0176981d5f7418c3133b4308b18d257
   - package: org.billthefarmer.buses
     signature:
       - fingerprint: 10:51:3E:8B:9D:F6:B5:8D:2F:6B:83:A3:D9:37:EE:5C:F8:AA:9C:BB:E0:D6:94:39:E7:60:36:0C:A6:86:F0:7D
@@ -36300,6 +36362,14 @@ packages:
             issue: GH-5414
             apk:
               sha256: 728c8b436b225890bc1bc06daa82b653c0a61da50868dd09a65427da857a9370
+  - package: ru.karasevm.privatednstoggle
+    signature:
+      - fingerprint: 13:47:C5:1F:78:D0:56:FB:15:FE:1E:EA:A1:A0:F3:4C:6A:08:E2:BF:E4:BC:E8:EA:1A:1A:BD:3D:B7:E2:C3:FB
+        sources:
+          - name: F-Droid (IzzyOnDroid)
+            issue: GH-9758
+            apk:
+              sha256: 7d42277188f9eeb219c203e9dfe894b90664895bc25a3847279ac1786eb6b26e
   - package: ru.netstatus.app
     signature:
       - fingerprint: 58:44:D6:44:B8:93:D2:99:A5:9C:F2:CC:DC:97:93:7E:DD:CA:DC:B6:35:C4:AF:EB:D8:D2:B3:C0:F7:E9:09:33
@@ -36337,6 +36407,14 @@ packages:
               sha256: 7dabc0d1be45c54e5bacf8e47850fc9a407e0f2e48b7281cfb760f271494674a
           - name: HTTPS Verified Domain
             issue: GH-5163
+  - package: ru.sigma.gisgkh
+    signature:
+      - fingerprint: 63:7F:3A:D0:5B:DD:56:7D:64:1D:C3:54:E1:2B:02:FF:F5:91:84:5C:58:6A:B5:FA:1B:05:68:4D:42:DB:49:1C
+        sources:
+          - name: Google Play
+            issue: GH-9743
+            apk:
+              sha256: 3b0c10f90f81bf2312f7c243ee2ea7f0ae40ed50f8f80cac095ad699aab7237b
   - package: ru.tech.imageresizershrinker
     signature:
       - fingerprint: 20:C1:FA:01:28:41:42:36:06:AB:C9:C9:2E:1F:92:DB:98:23:3C:3C:1D:AA:52:E3:38:BD:82:8B:FB:FD:F6:27
