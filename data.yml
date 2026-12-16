@@ -1964,6 +1964,8 @@ packages:
             issue: GH-9008
             apk:
               sha256: 4e997bd733e4aa02709271a94d48818ad1a319d3e4bd9c9acd349f060910fa18
+          - name: HTTPS Verified Domain
+            issue: GH-9786
   - package: cc.narumi.chaldea
     signature:
       - fingerprint: 32:3A:BD:30:AE:C1:C0:15:EF:AF:AA:3C:B1:49:DF:74:26:57:86:30:1B:D6:A9:D9:8A:40:62:A7:A5:A6:1E:99
@@ -21328,6 +21330,8 @@ packages:
             issue: GH-2839
             apk:
               sha256: 3d437b7fcdf6b529b0dabd5b4b3475f2e0e7ab63712e4570611f07121e002339
+          - name: HTTPS Verified Domain
+            issue: GH-9629
   - package: com.ttxapps.autosync
     signature:
       - fingerprint: 25:A9:C8:EA:6D:2D:64:93:EB:CE:25:08:82:5F:4A:4F:6D:D0:6F:AE:87:A0:7D:1C:5A:D9:7A:25:4A:4F:FA:AB
@@ -28257,6 +28261,8 @@ packages:
             issue: GH-740
             apk:
               sha256: 3e88d31c7f861b4de800f5e13a16d9ddaa4a9cef6329c2b644ac55eb97a4289d
+          - name: HTTPS Verified Domain
+            issue: GH-9717
   - package: io.ente.photos.fdroid
     signature:
       - fingerprint: 54:64:A4:93:48:BE:56:80:62:24:6D:B5:20:F4:90:94:D1:8E:72:AA:6B:08:54:DD:E3:FA:67:84:45:F2:88:56
@@ -31627,6 +31633,10 @@ packages:
             issue: GH-7549
             apk:
               sha256: c72d658419d9fb0d253bf0032d85ed646c944b499c7b1f6d9c7f2db728529f58
+          - name: Google Play
+            issue: GH-9717
+            apk:
+              sha256: 30c0828c293de63b12bd29c780ac5c06288f9c7d2e35429235286d63ed71f1f8
   - package: net.asksakis.massdroidv2.tv
     signature:
       - fingerprint: DC:75:3B:B1:44:8A:83:7F:4F:C3:73:1A:47:7B:3E:2B:3F:1C:81:B6:11:EE:C7:84:DF:DC:95:0D:58:16:DD:F1
@@ -31762,6 +31772,10 @@ packages:
             apk:
               sha256: e88cdcced7aa3dca25e6b9c7a9bdcfad3e3988ee545be951f42bf9441b5e46bf
               link: https://github.com/gsantner/markor/releases/download/v2.16.1/net.gsantner.markor-v163-2.16.1-flavorDefault-release.apk
+          - name: Google Play
+            issue: GH-9696
+            apk:
+              sha256: 50958409a8124ee812df517ed0f72499bb8f98403a45cf20e1d7e2d09e24a0e5
       - fingerprint: 9C:70:03:32:37:DC:46:FE:50:52:E4:20:C6:65:70:8D:E8:B3:10:5B:89:84:28:43:81:89:81:82:6B:7E:EC:9C
         sources:
           - name: AppVerifier
@@ -34112,6 +34126,10 @@ packages:
             issue: GH-6536
             apk:
               sha256: 2f936077029eb943bceb9eedd20ddf144b41d1aef42bbe86950ddcd13092a6c2
+          - name: Google Play
+            issue: GH-9491
+            apk:
+              sha256: 756ef05df5e97db7e700b8c11928889641e895083b2d9b609eb5b89d19771ce3
   - package: org.hzontal.tellaFOSS
     signature:
       - fingerprint: 0F:98:D1:62:B4:43:E7:1D:E1:41:A9:3A:EC:27:C6:D5:AC:AA:72:5D:BA:4C:3F:CA:97:45:72:58:C1:93:A7:29
@@ -35152,10 +35170,6 @@ packages:
               sha256: 576228432fd261ab3d34b30ea9d5a23b3d53022e18c98f5b5e2e18b885988f05
       - fingerprint: CB:84:06:9B:D6:81:16:BA:FA:E5:EE:4E:E5:B0:8A:56:7A:A6:D8:98:40:4E:7C:B1:2F:9E:75:6D:F5:CF:5C:AB
         sources:
-          - name: F-Droid
-            issue: GH-601
-            apk:
-              sha256: eb56aa9ae68b4d4b04e40251d7fe7ea49f97e0c4be5a8384e28d98ee36b9c5e2
           - name: F-Droid (IzzyOnDroid)
             issue: GH-55
             apk:
