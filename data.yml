@@ -434,6 +434,23 @@ packages:
             issue: GH-8257
             apk:
               sha256: 6e6adcf6df3ba05fd1cc06e83bb712d4a0ca1a73bff10664632e91a157f21e46
+  - package: app.familygem
+    signature:
+      - fingerprint: 06:31:31:95:3D:EA:4E:D2:76:23:D5:D5:E7:E4:7C:D9:9A:0C:90:D1:F5:46:1D:0F:09:B7:4D:08:F1:5E:34:96
+        sources:
+          - name: Direct APK Link
+            issue: GH-5700
+            apk:
+              sha256: 61d55af25f6584664fee985f1bb65aa0d0f4d0211a13eabb554c1aed3bc51ff7
+              link: https://github.com/michelesalvador/FamilyGem/releases/download/v1.3/Family_Gem_1.3.apk
+          - name: F-Droid (IzzyOnDroid)
+            issue: GH-5700
+            apk:
+              sha256: 61d55af25f6584664fee985f1bb65aa0d0f4d0211a13eabb554c1aed3bc51ff7
+          - name: Google Play
+            issue: GH-5700
+            apk:
+              sha256: e0ddc7debc93f1a070996af289fb3e6c4b663ee2d647823562ff20bcae54fd94
   - package: app.fayaz.otgmaster
     signature:
       - fingerprint: FA:2A:19:B4:54:9D:AE:6C:8F:71:36:2A:0D:74:BE:39:6B:ED:A8:70:D9:C6:FE:E3:27:EE:29:09:76:38:8F:3A
@@ -1654,6 +1671,19 @@ packages:
             issue: CB-479
             apk:
               sha256: b2303d75a2ef40e5f3c84c44d2a758c64c0cb794a742dd7c34fa2c5b982e7a19
+  - package: be.casperverswijvelt.unifiedinternetqs
+    signature:
+      - fingerprint: A5:D7:46:AD:65:EC:E2:50:44:55:84:1C:05:27:0C:24:8C:5B:7E:38:4F:3D:EE:D5:AB:53:B9:37:F4:E5:06:51
+        sources:
+          - name: Direct APK Link
+            issue: GH-5097
+            apk:
+              sha256: cb2aa6daab911ab9228568c644bf6991b53ace88980f47b338f5200692ff646d
+              link: https://github.com/CasperVerswijvelt/Better-Internet-Tiles/releases/download/v3.1.2/app-release-github.apk
+          - name: Google Play
+            issue: GH-5097
+            apk:
+              sha256: 260e57360e8fcd9681e566f79e7992da7f5b8daca22f2f0a69dfc4d477faaca5
   - package: be.chvp.nanoledger
     signature:
       - fingerprint: 54:1F:AD:2A:B1:6C:1F:D8:D4:64:B2:8E:E7:03:18:49:EA:13:33:A8:E8:E3:01:6C:D4:60:FE:22:CB:DE:2B:61
@@ -1840,6 +1870,19 @@ packages:
             issue: GH-3518
             apk:
               sha256: afca902bb98e0644202bedb8f477b2e0d504e1a60f8a3e09124504f8a90bc99a
+  - package: ca.asmat.foggymaps
+    signature:
+      - fingerprint: CD:37:14:B7:84:53:75:65:91:CC:F6:ED:26:B6:91:E7:93:1F:F8:16:6F:21:59:48:65:51:D4:26:99:30:71:97
+        sources:
+          - name: Direct APK Link
+            issue: GH-5385
+            apk:
+              sha256: 7c6ebdde61bf7a748ee4ccba5c24fa4ca8a7c37846696ca2de1a2407f7992449
+              link: https://gitlab.com/api/v4/projects/82820309/packages/generic/foggy-maps/v1.7.0/foggy-maps-v1.7.0.apk
+          - name: F-Droid
+            issue: GH-5385
+            apk:
+              sha256: 0578b4741405f29b6a20f6ec613cf1c99610838acce5e61a411b3213c550af4c
   - package: ca.autotrader.userapp
     signature:
       - fingerprint: A6:57:EE:39:70:AD:F0:C8:CA:2D:1F:9D:96:7A:89:DF:65:74:08:6A:DF:5B:31:39:CA:E9:13:DE:65:C4:08:10
@@ -2014,6 +2057,14 @@ packages:
             issue: GH-4443
             apk:
               sha256: 0b1c5c3a2c481217cfa1c5ba563233c6213a4a722120bd4bd8418527611130e0
+  - package: cc.zachy.pulse
+    signature:
+      - fingerprint: 45:CF:62:44:BC:D6:5F:40:A2:22:1D:07:25:E3:B0:CA:CB:F7:C9:55:27:35:C1:FE:C2:63:C1:68:F9:6E:92:34
+        sources:
+          - name: F-Droid
+            issue: GH-4614
+            apk:
+              sha256: d926b06468cb707be9f6e1c39b355e0e8e4b9602222c8fb09083f11948b8476d
   - package: cgeo.geocaching
     signature:
       - fingerprint: 3D:B1:DD:84:43:B9:6F:E9:F7:68:0E:EA:4F:7F:9D:02:34:F8:40:72:83:FF:E3:E6:A4:3A:D6:8A:DC:FD:C5:E4
@@ -2089,6 +2140,19 @@ packages:
             issue: GH-2476
             apk:
               sha256: 53319b1cfc7f0155e73d1b6a488d3c327ed6e9709824ae721c7f1e58cba11702
+  - package: ch.opengis.qfield
+    signature:
+      - fingerprint: 5A:7D:D9:46:A4:B7:00:C0:81:A5:BD:37:5D:BC:8F:0D:11:AA:89:D5:38:32:56:7C:E5:B8:A9:20:88:E0:E8:98
+        sources:
+          - name: Direct APK Link
+            issue: GH-5245
+            apk:
+              sha256: f7e3132a67b9f6c8eb76bbd4b1bf6d1ec31e7b26cd1bb11a5e2f1f23e2e4790c
+              link: https://github.com/opengisch/QField/releases/download/v4.3.0/qfield-v4.3.0-android-arm-neon.apk
+          - name: Google Play
+            issue: GH-5245
+            apk:
+              sha256: 0f66f149ef96b71a546da9cceebc9d1829ef61d10f7e8aba7fc8bf95276d874e
   - package: ch.pec0ra.suspension_setup
     signature:
       - fingerprint: 8C:25:BA:90:B6:1D:57:1F:EA:99:CC:B8:B7:93:53:43:CD:9D:75:A2:F7:20:AC:BA:A6:0F:5E:FB:BD:B5:E1:BE
@@ -2278,6 +2342,23 @@ packages:
             apk:
               sha256: 5d3662328f51d04630445e1dc998a94431ac9c4e668680357a81fd698eaaac6d
               link: https://github.com/krille-chan/fluffychat/releases/download/v2.6.0/fluffychat.apk
+  - package: chat.jmp.simmanager
+    signature:
+      - fingerprint: 57:BE:CC:26:B3:73:A6:47:5D:09:3D:33:B0:EA:1C:5E:2B:F2:73:8E:C0:23:36:80:09:4C:CB:BC:B5:00:A1:3E
+        sources:
+          - name: Direct APK Link
+            issue: GH-3762
+            apk:
+              sha256: f11c352511a398a935c3d7acde73cb1fe3d55782d9939beab8485a48965ebcaa
+              link: https://gitea.angry.im/jmp-sim/jmp-sim-manager/releases/download/jmp-v1.6.2/app-unpriv-jmp-release.apk
+          - name: F-Droid
+            issue: GH-3762
+            apk:
+              sha256: a59ac1ca1fd7613ee52b619a65a2a3489dfd2492e8d16b8e11b4a163ed8c09d6
+          - name: Google Play
+            issue: GH-3762
+            apk:
+              sha256: 4f82322014b2bc5a322f47ab7b700e313cb67de6528c051589e544b88086f168
   - package: chat.revolt
     signature:
       - fingerprint: 69:9B:25:62:92:14:95:E8:F6:11:C4:1E:95:80:BC:83:47:24:08:65:E9:5A:84:35:7F:02:3F:39:D8:33:0C:66
@@ -2979,6 +3060,19 @@ packages:
             issue: GH-6973
             apk:
               sha256: febf8998399e3aa7497043e7cacd8e8ab2dfe6ccb50d9a6c3ebad01eadabcb97
+  - package: com.adilhanney.ricochlime
+    signature:
+      - fingerprint: CC:8F:D6:88:FA:55:BC:FF:37:13:83:DF:BD:8E:F6:7D:4C:21:D2:A6:AA:F3:06:B6:0C:81:EF:21:23:EA:A7:E2
+        sources:
+          - name: Direct APK Link
+            issue: GH-4356
+            apk:
+              sha256: fb5d790e74ce299cb6d1bd2a17c055e6ad9ac82653916d043bcaa1376b1f7d58
+              link: https://github.com/adil192/ricochlime/releases/download/v1.14.0/Ricochlime_FOSS_v1.14.0.apk
+          - name: Google Play
+            issue: GH-4356
+            apk:
+              sha256: 8a8ecde5a6e52901a8a1eacbcf7d9c74590b56b4b24e0619d6eaa07b6d3206c7
   - package: com.adobe.digitaleditions
     signature:
       - fingerprint: 4A:11:0C:1F:DA:9F:73:FE:49:48:4A:8C:8A:63:69:5E:C5:B9:BC:FE:62:DB:53:8B:57:AD:71:9E:5F:CA:8A:55
@@ -3003,6 +3097,19 @@ packages:
             issue: GH-9785
             apk:
               sha256: ddc90527912496f39db5d95ec69ec02b79480dbff379989e4786a35c2cf12890
+  - package: com.adpa1013.kompanion
+    signature:
+      - fingerprint: 53:83:19:15:68:3F:F0:2F:84:3F:31:0C:54:A4:F1:44:F2:F4:81:54:31:BF:BE:A3:92:CB:FF:84:1A:CF:55:F9
+        sources:
+          - name: Direct APK Link
+            issue: GH-6253
+            apk:
+              sha256: eb86142c60aaf67a249d9a6a07aadff8f5591dc1704a54c1766790aebc876faa
+              link: https://github.com/adpa1013/kompanion/releases/download/v1.4.5/kompanion-v1.4.5-armeabi-v7a.apk
+          - name: F-Droid
+            issue: GH-6253
+            apk:
+              sha256: c75e1377ca2ff07cc2a776da04fab62ea41226f4f50ed42eab4a3de2f339bbd3
   - package: com.adt.adtcontrolalarm
     signature:
       - fingerprint: 5F:CD:C6:E1:B0:20:D4:F0:52:17:F0:5C:BB:1D:AC:F4:35:5D:D9:9B:FB:A4:18:B9:F7:EB:B1:02:0B:30:43:75
@@ -3772,6 +3879,19 @@ packages:
             issue: GH-3489
             apk:
               sha256: 8bf453ce79521ee1f1306c86df5751a99df0a8cca59d2447307a9705b205ae22
+  - package: com.android.gpstest
+    signature:
+      - fingerprint: 67:E0:43:83:A9:6A:83:47:64:26:AD:CB:DD:95:C4:C7:5D:78:02:8A:5C:4A:DA:75:C0:03:34:B1:C7:A5:D7:06
+        sources:
+          - name: Direct APK Link
+            issue: GH-5231
+            apk:
+              sha256: b83abdb1194d618637f4bba5e2e1900df80403e06f11aba444d4cfae84f167ae
+              link: https://github.com/barbeau/gpstest/releases/download/v3.10.6/googleRelease-v3.10.6.apk
+          - name: Google Play
+            issue: GH-5231
+            apk:
+              sha256: b5d09d162b5236bbc616a1517a14cb6c3931796740766f048d517d1a5dfa662e
   - package: com.android.gpstest.osmdroid
     signature:
       - fingerprint: 5D:72:EE:AF:8B:95:F4:45:E1:90:9E:92:CE:DD:39:95:4C:B1:29:F8:D1:D5:2D:C0:6A:1B:44:27:13:0A:4D:DA
@@ -4360,6 +4480,19 @@ packages:
             issue: CB-118
             apk:
               sha256: 58000262bb6fcbab195501cc18d3f46685b06f0d65abb76e168ddf769b898e6a
+  - package: com.atharok.screentime
+    signature:
+      - fingerprint: E6:CF:16:29:D4:62:A3:68:6A:A4:BA:2D:37:E0:27:77:25:7F:D0:A3:BB:E5:54:0D:8C:70:F8:0E:12:D1:11:CD
+        sources:
+          - name: Direct APK Link
+            issue: GH-4474
+            apk:
+              sha256: eec49543052885d2784f9e245e3bb4282248f0c6b3cfceb3df4c1b417af8b5f9
+              link: https://gitlab.com/Atharok/ScreenTime/-/releases/1.4.0/downloads/screen-time-1.4.0.apk
+          - name: F-Droid
+            issue: GH-4474
+            apk:
+              sha256: 48fa67bda9f260d8edcc77e589646c3c749119b6ebd674011b09381e32324cae
   - package: com.att.mobilesecurity
     signature:
       - fingerprint: C7:F7:9A:BA:69:D3:A7:5C:FA:4F:A0:35:99:D0:8E:EB:C5:D1:C0:EE:B1:C3:90:CF:6C:A8:79:40:D4:F1:92:AD
@@ -4663,6 +4796,19 @@ packages:
               sha256: 996aa9095aafc7c066084089a712c0485d63800aae33e9e0c387a87bd3f800c7
           - name: HTTPS Verified Domain
             issue: GH-2686
+  - package: com.baldo.bob
+    signature:
+      - fingerprint: B9:98:FD:48:AD:4F:36:98:48:21:EF:2C:7D:69:BF:8C:61:CA:BA:58:0B:DF:68:4E:97:35:3A:70:FD:DC:7A:62
+        sources:
+          - name: Direct APK Link
+            issue: GH-2483
+            apk:
+              sha256: 4a8e0ed6476df501adf2eb408eb559c2a8639f46ae5fd4233b4f77d5dee4b34b
+              link: https://gitlab.com/LaBaude32/bob/-/releases/1.5.0/downloads/app-release.apk
+          - name: F-Droid
+            issue: GH-2483
+            apk:
+              sha256: d2de392c16a3cf40af8763700390d688abf8186f7bcd2447319bb80d5387edce
   - package: com.ballistiq.artstation
     signature:
       - fingerprint: 1E:33:D6:28:20:50:8A:18:ED:7E:A4:87:10:D9:7B:31:2C:72:08:BC:FC:01:9F:57:26:AB:A2:6F:94:1D:F7:55
@@ -6016,6 +6162,19 @@ packages:
             issue: GH-6799
             apk:
               sha256: 1ef0bbda297b8674d0a3b1218a6a89b33b7ae92956a26befa34696d73bf784ce
+  - package: com.checkmk.unofficial_checkmk_monitoring
+    signature:
+      - fingerprint: 1C:00:0B:4D:92:37:B2:88:00:1F:14:13:DD:1F:01:95:8D:E4:0C:BC:1B:85:00:BD:9C:85:AC:02:05:26:22:8E
+        sources:
+          - name: Direct APK Link
+            issue: GH-5696
+            apk:
+              sha256: 984fca13c2703eb17bb261af57739175a2b6de5e95f5b6efc06a3efcb1a83a19
+              link: https://git.pabr.de/apps/unofficial_checkmk_monitoring/-/releases/v1.3.0/downloads/app-armeabi-v7a-release-v1.3.0.apk
+          - name: F-Droid
+            issue: GH-5696
+            apk:
+              sha256: ab505e5d080d753f30b86f31e0b8a94680744b2d27fc3d95bfe058e6784b98ad
   - package: com.chenyifaer.fafarunner
     signature:
       - fingerprint: C7:70:B9:72:29:E8:FE:D0:99:DA:09:16:4F:CD:0E:54:37:A6:2D:60:4A:DD:A9:1C:F4:A2:3F:16:ED:E5:37:24
@@ -6240,6 +6399,23 @@ packages:
             issue: GH-7056
             apk:
               sha256: a101f746dd4e2858809a5b557f8dd1a119acf48c06950f3167e39dfbd352c1dd
+  - package: com.clearevo.bluetooth_gnss
+    signature:
+      - fingerprint: A7:78:85:92:BD:7F:E6:89:A0:A3:55:76:63:39:1B:86:F8:71:8C:33:B2:01:DD:04:5D:4B:A9:D7:A5:75:A7:94
+        sources:
+          - name: Direct APK Link
+            issue: GH-2655
+            apk:
+              sha256: 1ea432abd8c6f3a9ff9c27a533cd7d3f9a60dfa7fb608db811a5450f2efb15d4
+              link: https://github.com/ykasidit/bluetooth_gnss/releases/download/v2.1.6/app-release.apk
+          - name: F-Droid (IzzyOnDroid)
+            issue: GH-2655
+            apk:
+              sha256: 1ea432abd8c6f3a9ff9c27a533cd7d3f9a60dfa7fb608db811a5450f2efb15d4
+          - name: Google Play
+            issue: GH-2655
+            apk:
+              sha256: eac0a25ebb04e41f0fe28269a390db305eb3eddf2e677eb031d3ddd3e9602006
   - package: com.cleevio.ionity.android.app
     signature:
       - fingerprint: AE:F7:3D:58:BB:F1:64:8B:44:62:48:4B:55:C6:EF:35:B9:B0:D1:CB:45:D1:C0:BC:FB:8B:D4:37:F8:54:C9:0C
@@ -6710,6 +6886,19 @@ packages:
             issue: GH-2273
             apk:
               sha256: f5b53f12fca94ded98cb8446b5dc8d11ff1fbf3446c79dd3112113615ec0ed85
+  - package: com.cuscus.wifiaudiostreaming
+    signature:
+      - fingerprint: E6:9D:57:81:6F:E6:92:01:8C:8D:6F:D3:43:C9:D0:77:75:3A:DB:2A:21:E8:22:70:76:A4:6D:8F:0A:23:C0:97
+        sources:
+          - name: Direct APK Link
+            issue: GH-3672
+            apk:
+              sha256: 3aa8081d6ed58a6a3d3238932b2a2f63e4f9441341a246670872b20d4c0b9866
+              link: https://github.com/marcomorosi06/WiFiAudioStreaming-Android/releases/download/v1.1/wifi-audio-streaming-v1.1.apk
+          - name: F-Droid (IzzyOnDroid)
+            issue: GH-3672
+            apk:
+              sha256: 3f9a8330eb01bb9977bf72ff06d58baf167b067f4a746029f354218977d25956
   - package: com.cvc953.localplayer
     signature:
       - fingerprint: C1:A8:E4:CB:CC:BB:78:83:41:96:66:B6:FA:DD:28:F4:0A:A9:38:0B:CD:D0:B0:7A:6A:48:D8:73:37:77:A1:02
@@ -7352,6 +7541,23 @@ packages:
             issue: GH-1534
             apk:
               sha256: 136028d484e09d5e0f0eee52b653c4bdd26ec7bb06fd0b9d8af9a75be6427dda
+  - package: com.destructo.botox
+    signature:
+      - fingerprint: E4:1F:77:A2:63:8C:85:29:C4:31:1C:74:C5:B4:1B:40:4F:D7:FA:3C:56:74:CA:74:F7:C4:F1:B8:8F:0C:C7:33
+        sources:
+          - name: Direct APK Link
+            issue: GH-4445
+            apk:
+              sha256: 8ee140219d85293eb5afcea087fccc2efe42a60a49969cc640a52944ff2a17e7
+              link: https://github.com/devshield-tech/botox-android/releases/download/v1.0.43/app-release.apk
+          - name: F-Droid
+            issue: GH-4445
+            apk:
+              sha256: 02da947adef36216af8cedbb5be699ec5ae91cd44b90459e94ced6c97df3f8ff
+          - name: F-Droid (IzzyOnDroid)
+            issue: GH-4445
+            apk:
+              sha256: 7692d59719f7e380e1deab1f2d8889c1e4b2f5f112758a40c2287191cdd74dfe
   - package: com.deutschebahn.bahnbonus
     signature:
       - fingerprint: 73:4A:18:E9:3E:C2:D1:A5:82:DD:7D:17:CB:92:4E:79:0A:A5:E2:A2:83:0B:02:03:B9:5E:D6:F7:5B:6D:88:9F
@@ -7500,6 +7706,19 @@ packages:
             issue: GH-8726
             apk:
               sha256: 86b4773171c923371645dd39b1f262da98db766a6794496c20a2645e5e2614ee
+  - package: com.divinelink.scenepeek
+    signature:
+      - fingerprint: 3A:73:14:A1:29:8A:2D:CA:F3:DA:D1:24:B7:65:0C:96:37:DC:AE:FB:5F:57:90:04:9F:D4:76:A3:51:8E:A1:F1
+        sources:
+          - name: Direct APK Link
+            issue: GH-2734
+            apk:
+              sha256: 1af22839544b8c8cca2a90aef3228907d5afe20af6e9fc58cee1991c0b46ef82
+              link: https://github.com/Divinelink/scenepeek-android/releases/download/v0.34.0/scenepeek-fdroid-0.34.0.apk
+          - name: F-Droid
+            issue: GH-2734
+            apk:
+              sha256: 639f59527b4a3768a72fdcf3733bda1e97d1277060a876bacd82e2acf7f81544
   - package: com.dkbcodefactory.banking
     signature:
       - fingerprint: 5D:05:DB:A0:59:56:18:C0:39:D9:60:BA:75:DA:3E:10:78:51:DC:3D:2F:AE:E4:C8:C0:C6:20:94:17:51:E5:F7
@@ -7878,6 +8097,19 @@ packages:
             issue: GH-7457
             apk:
               sha256: 39e9d45d98782b32e44d7f6062c157c4af27c87aaff2c01417004a82e33d6908
+  - package: com.droidrops.app
+    signature:
+      - fingerprint: 13:F3:70:D1:79:7D:D4:B2:03:62:74:27:2D:4B:D9:EF:74:85:25:5F:DD:3C:18:58:63:A8:9B:CA:14:F1:B9:8A
+        sources:
+          - name: Direct APK Link
+            issue: GH-4925
+            apk:
+              sha256: d993a3247fb859b167258c0da53ebda78722ee61a8ec523a49bd28db1db7938f
+              link: https://github.com/thekester/Droidrops/releases/download/v2.2.7/Droidrops-2.2.7-release.apk
+          - name: F-Droid
+            issue: GH-4925
+            apk:
+              sha256: 9334eb56d173aff527299db9218f29df1d6ffb8fd46904e85c1660a68129f677
   - package: com.druk.lmplayground
     signature:
       - fingerprint: C2:0F:81:71:07:A9:0B:C1:E0:D9:E1:30:93:B3:73:18:9E:13:B6:EF:20:4F:99:D4:28:78:C7:34:14:FA:94:F6
@@ -7962,6 +8194,19 @@ packages:
             issue: GH-7940
             apk:
               sha256: 1bba66cd9d5628e292c42afe6a131213d6dc8524cb961965ef01c6a107e2b1d5
+  - package: com.duetto
+    signature:
+      - fingerprint: F4:AD:69:7F:CA:93:63:59:26:45:7B:CA:10:1B:D8:93:CB:B2:FF:67:FD:B5:3C:31:81:BA:A9:5B:D3:DA:3C:14
+        sources:
+          - name: Direct APK Link
+            issue: GH-5804
+            apk:
+              sha256: 964f9707ac5cc34f50034c2ecb958678aa00c205428d5e10fc1f98b8b07989f1
+              link: https://gitlab.com/api/v4/projects/86073650/packages/generic/duetto/0.9.12/duetto-0.9.12-build317.apk
+          - name: F-Droid
+            issue: GH-5804
+            apk:
+              sha256: 70f7fe0cc07b57d3d6556920cea3157948236ecfa5391c1cf0918c1fcdb0ed5d
   - package: com.duolingo
     signature:
       - fingerprint: 12:33:FF:6D:E4:C7:0E:F4:D7:DE:AE:54:AF:15:B1:67:FC:7C:FD:25:39:51:7B:D2:17:58:70:F3:CB:77:17:31
@@ -8334,6 +8579,17 @@ packages:
               sha256: cff995c21caf94158e378a0661734574536160a4813eb2d5d8d3d912fbc56ed0
   - package: com.etesync.syncadapter
     signature:
+      - fingerprint: 16:E8:01:CA:2E:38:D0:A8:3F:2E:2D:A0:B6:C7:83:25:7F:2F:1D:93:17:97:0B:A5:9D:31:D0:80:E8:D3:06:9B
+        sources:
+          - name: Direct APK Link
+            issue: GH-4494
+            apk:
+              sha256: 50aebdb1895235397ca59bf3705a425bcad6f64d4ffa95540af25b4b28b4e367
+              link: https://github.com/etesync/android/releases/download/v2.6.0/app-release.apk
+          - name: Google Play
+            issue: GH-4494
+            apk:
+              sha256: 565800edbcde2c291d7b818bbddfc9ada66df91c35b3aa9138251212e01ee3cf
       - fingerprint: E3:A0:65:E5:4A:E1:D2:00:2D:31:0B:37:54:D0:0D:4E:66:CB:B7:1C:47:52:8A:08:9C:14:54:E1:70:69:17:80
         sources:
           - name: F-Droid
@@ -9744,6 +10000,19 @@ packages:
             issue: CB-426
             apk:
               sha256: 233367ab9db5557cc7becebe28c5d8fec92cf4d9195481f1e09bab86592010e2
+  - package: com.gaurav.avnc
+    signature:
+      - fingerprint: C3:4E:6F:64:50:0F:87:3D:04:6B:6A:F2:02:91:A8:EC:D9:34:D1:62:E2:83:DA:65:22:1D:77:A0:79:99:57:0A
+        sources:
+          - name: Direct APK Link
+            issue: GH-4741
+            apk:
+              sha256: 61cb507e9f334f0276eacc8e9574bae6934d18e59c96b49f900a1183637d8f88
+              link: https://github.com/gujjwal00/avnc/releases/download/v3.3.1/AVNC-3.3.1.apk
+          - name: Google Play
+            issue: GH-4741
+            apk:
+              sha256: 15fa2d335cb50cc0f20f129f52b5110ddd61a1a93117634fb384ea4c4f6d0250
   - package: com.gbgames.mahjongunlimited
     signature:
       - fingerprint: FD:58:32:21:6B:BC:31:95:67:FF:87:97:3A:48:E5:EC:D7:1B:03:89:BD:8F:99:72:66:23:30:EC:EB:40:79:E6
@@ -11516,6 +11785,19 @@ packages:
             issue: GH-6595
             apk:
               sha256: d23f7847454e4f166e29f2845cdf7c3d6bfc24229c3e707c77789c9e7180f1b6
+  - package: com.grappim.taigamobile.fdroid
+    signature:
+      - fingerprint: 06:1F:82:A8:C2:95:8D:AF:CF:48:8F:DC:1C:FC:D4:67:6B:3D:75:1E:CF:4A:AC:01:48:55:12:3C:DB:EC:3A:F0
+        sources:
+          - name: Direct APK Link
+            issue: GH-5477
+            apk:
+              sha256: 10c80c2fa48a4cda7f9ded529bbb07907932f39d1845962969d03125433ad549
+              link: https://github.com/Grigoriym/TaigaMobileNova/releases/download/v2.2.0/app-fdroid-release.apk
+          - name: F-Droid
+            issue: GH-5477
+            apk:
+              sha256: 275c7c61ec082ffc1d3e727c237561a66be125422e80aca3475d28d40f9e6205
   - package: com.greenart7c3.nostrsigner
     signature:
       - fingerprint: 56:DC:63:19:96:A5:5C:22:84:79:04:48:C7:DC:9F:1D:D0:5D:F5:96:B2:CE:48:82:31:36:33:F5:60:2E:5F:E4
@@ -11582,6 +11864,19 @@ packages:
               sha256: d1e140af83094aa2f205ee2c38674ad6d7d2944e7c3df4d295ae45c2918adbdc
           - name: HTTPS Verified Domain
             issue: GH-3265
+  - package: com.growse.android.io.github.hidroh.materialistic
+    signature:
+      - fingerprint: C4:B0:81:79:91:1B:33:66:5A:52:EC:A6:4A:2A:7A:A1:52:E8:B8:51:6D:28:B7:0D:C2:00:4F:C8:70:5E:4E:02
+        sources:
+          - name: Direct APK Link
+            issue: GH-5287
+            apk:
+              sha256: 91462e91268ed5e0432da16bb0efb90c46278fc703d89fc604a46553523d74eb
+              link: https://github.com/growse/materialistic-nouveau/releases/download/v4.0.6/materialistic-nouveau-v4.0.6.apk
+          - name: F-Droid
+            issue: GH-5287
+            apk:
+              sha256: 66a056cfcc2362f5d64eeb043b6bc04baff7aa623387994af7e4d3ef31261129
   - package: com.grppl.android.shell.CMBlloydsTSB73
     signature:
       - fingerprint: CD:5A:3E:3F:58:F2:08:58:96:B7:23:12:16:6D:D6:E3:3A:42:7B:AF:FA:5E:A7:3C:7B:A5:13:C9:FE:1B:91:E2
@@ -12570,6 +12865,19 @@ packages:
             issue: CB-85
             apk:
               sha256: b5edea35c0b3cb22675aa79fa0f920e17e2c35d31e19d8121d7e0e68c9c0e5d8
+  - package: com.jarsilio.android.sotification
+    signature:
+      - fingerprint: 24:06:CA:D9:83:B1:C5:A1:D9:9C:5C:D5:06:4F:D3:D7:83:E9:85:02:7A:1C:4C:E9:CE:87:9B:50:ED:3C:08:B6
+        sources:
+          - name: Direct APK Link
+            issue: GH-3627
+            apk:
+              sha256: 67820d72ca3dfd899f479a66d51a52aef3126c4381eaada5807214a08d922d4a
+              link: https://gitlab.com/-/project/30379104/uploads/bcd6ad4c3e0fad1676fe5d809ec8935e/sotification-release-0.1.2.apk
+          - name: F-Droid (IzzyOnDroid)
+            issue: GH-3627
+            apk:
+              sha256: 67820d72ca3dfd899f479a66d51a52aef3126c4381eaada5807214a08d922d4a
   - package: com.jarsilio.android.waveup
     signature:
       - fingerprint: 24:06:CA:D9:83:B1:C5:A1:D9:9C:5C:D5:06:4F:D3:D7:83:E9:85:02:7A:1C:4C:E9:CE:87:9B:50:ED:3C:08:B6
@@ -12899,6 +13207,19 @@ packages:
             issue: GH-2140
             apk:
               sha256: 5dd49af7d108088c438334680cadb67b500c2572e32fe14fc2556f7037541f72
+  - package: com.jvdegithub.aiscatcher
+    signature:
+      - fingerprint: 51:E6:6F:E8:8C:48:02:97:B5:45:D4:4C:0B:91:ED:B3:33:90:BF:87:5C:92:BA:2F:52:6C:74:CC:47:57:FE:D2
+        sources:
+          - name: Direct APK Link
+            issue: GH-4003
+            apk:
+              sha256: 9610eb1c98def9e48181e71333172455d6596ec8049cc3ff19f20f7ba1a12f46
+              link: https://github.com/jvde-github/AIS-catcher-for-Android/releases/download/v2026.08.04-abf25a6/app-release-signed.apk
+          - name: F-Droid (IzzyOnDroid)
+            issue: GH-4003
+            apk:
+              sha256: 6951cba3fcd93689b01b331df2c40119bfe5fe67b88d32fa8f803d259b612db3
   - package: com.jwscheduler.jws
     signature:
       - fingerprint: 37:59:5F:81:CC:7F:50:BF:2C:A4:BF:E3:53:36:95:2E:0C:ED:F6:38:77:DF:2D:D2:90:BF:D4:0B:2A:A3:58:61
@@ -15014,6 +15335,19 @@ packages:
             issue: GH-6765
             apk:
               sha256: 8257de62ebe047fb945fc04d16baaaf2af606e9779708d1efe9f9e96324a3df7
+  - package: com.mine.autolight
+    signature:
+      - fingerprint: 24:70:74:8C:BE:67:71:F6:C6:E0:4A:3F:61:DC:4C:0D:82:16:6A:8C:A2:15:1E:8E:0A:E3:F6:4D:EF:0E:9C:D7
+        sources:
+          - name: Direct APK Link
+            issue: GH-2544
+            apk:
+              sha256: 1ff9b03f9a34979c83b37aa7577e5910d90278e44221015cb0e5e600f355bfae
+              link: https://github.com/The-First-King/Auto-Light/releases/download/2.15/auto-light-215.apk
+          - name: F-Droid (IzzyOnDroid)
+            issue: GH-2544
+            apk:
+              sha256: 414b54d994010d92556460365eae9e2783a195599fe5625ea6881452a5e68751
   - package: com.mine.autooffbluetooth
     signature:
       - fingerprint: 24:70:74:8C:BE:67:71:F6:C6:E0:4A:3F:61:DC:4C:0D:82:16:6A:8C:A2:15:1E:8E:0A:E3:F6:4D:EF:0E:9C:D7
@@ -15439,6 +15773,23 @@ packages:
             issue: GH-330
             apk:
               sha256: 9f853added0b832160833dc7f6c7be90856b7349da829d1a1854f7275b5e168c
+  - package: com.mubarak.mbcompass
+    signature:
+      - fingerprint: 5A:79:10:E2:2A:BE:3E:F9:D1:FD:42:C6:4F:DD:15:1F:7A:2D:DC:38:AC:AC:5F:1F:94:CA:F9:D7:9B:70:A6:9A
+        sources:
+          - name: Direct APK Link
+            issue: GH-4843
+            apk:
+              sha256: 0170819bba40e28414daaaca9f1efa04098fcdebfe929a179bbf82453d586ccd
+              link: https://github.com/CompassMB/MBCompass/releases/download/v1.1.18/MBCompass_v1.1.18_signed_release.apk
+          - name: F-Droid
+            issue: GH-4843
+            apk:
+              sha256: 95ad7a3ec211fe6c48dd09b2e03555c2562eed4884cf402ce250cb142e17c8cb
+          - name: F-Droid (IzzyOnDroid)
+            issue: GH-4843
+            apk:
+              sha256: 95ad7a3ec211fe6c48dd09b2e03555c2562eed4884cf402ce250cb142e17c8cb
   - package: com.musheer360.swiftslate
     signature:
       - fingerprint: 5E:07:46:F5:19:87:07:19:69:18:33:33:D0:77:EA:40:1F:A7:6B:A1:2F:7D:69:8D:37:BA:AC:50:C7:6C:22:1C
@@ -16222,6 +16573,17 @@ packages:
             issue: GH-1349
             apk:
               sha256: b14698c03ca6bc44c0e4504ecc80eff6df597ab5629b42f4dcce4f7393f38bba
+      - fingerprint: FB:00:95:22:F6:5E:25:80:22:61:B6:7B:10:A4:5F:D7:0E:61:00:31:97:6F:40:B2:8A:64:9E:15:2D:ED:03:73
+        sources:
+          - name: Direct APK Link
+            issue: GH-3391
+            apk:
+              sha256: 419da23d6317ec05a50dbb71b9a37df6d2a3239eafd8c895ac86bdbb41640a3f
+              link: https://github.com/nextcloud/talk-android/releases/download/v24.0.2/nextcloud-talk-24.0.2.apk
+          - name: Google Play
+            issue: GH-3391
+            apk:
+              sha256: e96d923c49a1e6f99592f04b4614ad49deccae65ea868bab271ae76a0aa5cd3e
   - package: com.nextspaceflight.android.nextspaceflight
     signature:
       - fingerprint: 51:2B:81:89:3B:13:FF:AD:9D:69:3C:EE:91:A4:16:0C:33:11:90:8F:36:95:29:F9:95:6E:7E:1D:E0:DE:10:F0
@@ -16622,6 +16984,23 @@ packages:
             apk:
               sha256: 7880bc2187ff8d4e5dc2562941354b0598686b5a62420994c168252a09382528
               link: https://github.com/NuvioMedia/NuvioMobile/releases/download/0.1.24/composeApp-full-release.apk
+  - package: com.nvllz.piggsy
+    signature:
+      - fingerprint: 92:42:B9:2C:7D:F8:0E:47:4B:09:1D:60:83:B2:73:BE:49:12:B4:AC:A8:7E:53:DA:E7:FF:C8:53:04:13:87:6E
+        sources:
+          - name: Direct APK Link
+            issue: GH-5751
+            apk:
+              sha256: b3704f0a48fa792688d4b707af8156baaa29eb15f6abe50a2e0b5727e1f0250b
+              link: https://github.com/nvllz/piggsy/releases/download/1.12/app-release.apk
+          - name: F-Droid
+            issue: GH-5751
+            apk:
+              sha256: 08568074bb0dc16a706329f3e9a4648d1f9aa5067222a101f37e5064ed96de51
+          - name: F-Droid (IzzyOnDroid)
+            issue: GH-5751
+            apk:
+              sha256: 08568074bb0dc16a706329f3e9a4648d1f9aa5067222a101f37e5064ed96de51
   - package: com.nvllz.stepsy
     signature:
       - fingerprint: 91:E4:CD:09:9C:31:AE:AF:1B:C5:ED:40:29:46:7E:B7:18:1D:5A:7D:D8:93:FD:98:83:27:13:CE:3B:E5:88:16
@@ -18043,6 +18422,19 @@ packages:
             issue: GH-7165
             apk:
               sha256: 1a215973fc91f1abcc11f8c24a61b802baf9cde81fc861e06e25a6b6fa0bde44
+  - package: com.prismplural.prism
+    signature:
+      - fingerprint: 49:86:2E:87:87:8A:09:EB:12:D5:A4:89:A1:F5:92:A4:8C:5E:44:B8:7F:3D:C6:2D:2F:ED:D8:3A:B0:BB:51:C1
+        sources:
+          - name: Direct APK Link
+            issue: GH-3998
+            apk:
+              sha256: 9835b0d7782c0eb89203d2de276b0038e01bc8de2adccef97ba639c6b59ea33d
+              link: https://prismplural.com/download/android-latest.apk
+          - name: Google Play
+            issue: GH-3998
+            apk:
+              sha256: 3e2fade2932f2f28eab936ea8addc8466b7286495988553e495f73d837787220
   - package: com.privacy.pay
     signature:
       - fingerprint: 47:0B:62:E4:E4:6C:81:FF:E3:3B:59:AB:14:6D:92:26:B3:BB:30:6F:D1:FE:40:B2:8A:E8:C5:61:0A:2B:96:5E
@@ -20202,6 +20594,23 @@ packages:
               sha256: 6a8a0d169fe62602d54ef5a7e79ac287e56bbc5efb6a7b29c50c6f5a9ab0a43a
           - name: HTTPS Verified Domain
             issue: GH-3446
+  - package: com.sobuumedia.sobuu
+    signature:
+      - fingerprint: B5:6C:63:B6:BD:0B:F3:11:14:44:77:48:B7:81:AD:1B:DE:4B:10:DB:F9:C0:FC:6E:61:B3:DC:71:55:0F:63:A9
+        sources:
+          - name: Direct APK Link
+            issue: GH-5667
+            apk:
+              sha256: fa9d9a41a3fff623979db2b38427e585bedbfba8fcb2de03efd38a64bf6e351c
+              link: https://gitlab.com/sobuu/sobuu/-/releases/1.5.0/downloads/Sobuu-1.5.0.apk
+          - name: F-Droid
+            issue: GH-5667
+            apk:
+              sha256: a08835d2be938ae97c5bab244de2e257f1bfb71bc3090d0cf4662f30cc438b0d
+          - name: F-Droid (IzzyOnDroid)
+            issue: GH-5667
+            apk:
+              sha256: a08835d2be938ae97c5bab244de2e257f1bfb71bc3090d0cf4662f30cc438b0d
   - package: com.soc.mycolorado
     signature:
       - fingerprint: 38:20:F9:0A:3B:8E:DF:26:66:67:D4:01:5C:69:AC:74:B8:10:DA:36:71:2C:44:3D:99:74:EF:86:B6:CE:82:53
@@ -20383,6 +20792,19 @@ packages:
             issue: GH-1056
             apk:
               sha256: a7e882b96690c705a2f29f51cd5a065bea4496e2a99a298614f90309e15b4227
+  - package: com.srkovnar.legacyphotoframe
+    signature:
+      - fingerprint: AC:E3:BB:E1:0E:DA:2B:71:D9:00:66:7B:D9:CD:47:D8:54:98:FC:5B:3D:98:77:8A:F5:55:CC:4D:F3:A7:12:7F
+        sources:
+          - name: Direct APK Link
+            issue: GH-5735
+            apk:
+              sha256: cb8b86c19ba6f8048c06145369b1f72c9de9c6e7bd612861e05deb4fbda74555
+              link: https://gitlab.com/api/v4/projects/81736732/packages/generic/legacyphotoframe/1.3.1/legacyphotoframe-1.3.1.apk
+          - name: F-Droid
+            issue: GH-5735
+            apk:
+              sha256: 39d03eca5a0c3a4fdaf493a662c9c60988ff5e6593c7f51de2bf36ea27fe3f7a
   - package: com.srtc.source
     signature:
       - fingerprint: 80:40:9F:9F:6F:E1:D2:A3:B4:88:08:78:B6:5B:FD:C1:1C:06:6F:27:AA:41:33:16:5D:F4:25:3B:D7:41:90:6D
@@ -20537,6 +20959,19 @@ packages:
             issue: GH-4745
             apk:
               sha256: 32959e66698c7e330a49b13830c0542cdd8c7f7d9ec66f4702bfff689449f422
+  - package: com.stefdp.zipline
+    signature:
+      - fingerprint: 18:CE:5E:CB:C7:D3:A3:C5:91:BC:BB:E9:90:0D:14:BE:CD:BB:91:61:73:00:19:8C:9C:CA:07:D7:37:DD:1E:26
+        sources:
+          - name: Direct APK Link
+            issue: GH-4733
+            apk:
+              sha256: 3a8dbf2501e659ac9ebe1e71ba16035a24c20a17a6469d844559570fb19bc7b1
+              link: https://git.stefdp.com/Stef/Zipline-Android-App/releases/download/v2.1.10/app-apk-release-signed.apk
+          - name: F-Droid
+            issue: GH-4733
+            apk:
+              sha256: a06ac7df4c118bd5d4cc5cc4184ac4e6b4844402db8a687f32de446a9077db6e
   - package: com.stickify.stickermaker
     signature:
       - fingerprint: 81:52:5D:2F:07:F2:D8:9E:75:A3:72:06:68:02:9A:38:C1:F3:62:B2:B2:E1:EC:FA:8F:66:54:BD:61:60:A7:BC
@@ -20876,6 +21311,19 @@ packages:
             issue: GH-445
             apk:
               sha256: 1e888c9b565aa9839680d9aefe6b411c4dc4e9608eabfa928a5fd7ee80440d38
+  - package: com.symeonchen.wakeupscreen
+    signature:
+      - fingerprint: 70:44:DC:B7:B2:0E:DC:EF:DB:22:92:3E:64:9C:84:18:7E:3A:A8:18:FC:3A:58:DF:CB:2E:CC:C9:2C:DD:EF:1C
+        sources:
+          - name: Direct APK Link
+            issue: GH-5235
+            apk:
+              sha256: e4eef080d51c8aafd1d97a3cda92e090a99073a444bd20d6d9c0a1518523d6a6
+              link: https://github.com/riko2chen/WakeUpScreen/releases/download/v4.1.1/WakeUpScreen-v4.1.1.apk
+          - name: Google Play
+            issue: GH-5235
+            apk:
+              sha256: 33fdd277f930c3b9f91db312210fbe7318279317d918ee651a03cd8aed2fff89
   - package: com.synology.dsdrive
     signature:
       - fingerprint: F2:45:DB:5C:F9:FB:6C:4E:F6:9F:1C:24:8C:0E:8D:78:AA:24:0C:A5:78:99:19:F8:1B:26:E2:EA:46:92:86:22
@@ -20982,6 +21430,19 @@ packages:
             issue: GH-2542
             apk:
               sha256: db3f49d2547890ac20abc435d0a8568d22fce5fd6b70810b78b9225378ca091b
+  - package: com.tananaev.passportreader
+    signature:
+      - fingerprint: 4E:E4:1F:0E:EF:8C:C6:E6:30:E0:F7:34:46:85:BD:FE:55:55:7B:D4:50:E3:E7:77:82:69:93:CB:1D:7C:61:A6
+        sources:
+          - name: Direct APK Link
+            issue: GH-4940
+            apk:
+              sha256: e20a896ed69bb515ccdd6dcb1c8bfdbb897dee9812faa7ea0207b7ab1508e4e2
+              link: https://github.com/tananaev/passport-reader/releases/download/v3.4/app-regular-release.apk
+          - name: Google Play
+            issue: GH-4940
+            apk:
+              sha256: cb2b53d13ba92c53dc681d867cba032f2ab8726b30eb62bf9bbe1bfce016620f
   - package: com.taran.mybus
     signature:
       - fingerprint: 48:30:60:7F:D2:C4:2A:FD:77:6D:80:A7:76:22:D0:55:05:DB:BE:F4:FC:64:C6:24:5F:31:C1:84:58:F5:6D:4C
@@ -21550,6 +22011,19 @@ packages:
             issue: GH-2079
             apk:
               sha256: d19f5e7e81c652d6afe19de9f86887dd7fbf024a8e05a109378e6cd810f1528b
+  - package: com.tortel.syslog
+    signature:
+      - fingerprint: B9:3A:6E:6E:DF:6C:0B:FC:38:AC:31:8C:1F:55:06:68:1A:1F:98:6B:58:53:4F:14:67:24:AD:0C:51:42:8F:AB
+        sources:
+          - name: Direct APK Link
+            issue: GH-5344
+            apk:
+              sha256: 9858cea57ea9e709fe67803d80e36ff06f54944e6b2b34b7236ccca8fbf66e60
+              link: https://github.com/Tortel/SysLog/releases/download/v2.6.0/app-release.apk
+          - name: Google Play
+            issue: GH-5344
+            apk:
+              sha256: a3f83fd72f1c8f6f893582fdfe087937732a7717bc58879b304f7ae150265076
   - package: com.totalwine.app.store
     signature:
       - fingerprint: 29:C0:9B:7F:E6:B0:41:32:20:A8:3A:6B:2C:F4:80:BE:AB:9E:7D:75:18:C6:D9:F9:F6:47:AD:11:37:0B:FC:70
@@ -22140,6 +22614,19 @@ packages:
             issue: GH-349
             apk:
               sha256: 163651fc4514e9bf15fa1eed8f36c7e97da571c3200f726e1a8dd472603275cc
+  - package: com.unprompted.tildefriends.fdroid
+    signature:
+      - fingerprint: 5A:42:7D:88:31:EB:FE:12:9F:2A:0C:1E:8A:6D:32:4A:2D:7D:6F:58:73:AB:3E:7D:88:34:2C:A7:AF:CC:C1:47
+        sources:
+          - name: Direct APK Link
+            issue: GH-5054
+            apk:
+              sha256: fa4bb1f51ebaa7da060793ec3d2b206c29534cb353d4a89e1d5ce6845aa3c778
+              link: https://dev.tildefriends.net/cory/tildefriends/releases/download/v0.2026.8/TildeFriends-0.2026.8.fdroid.apk
+          - name: F-Droid
+            issue: GH-5054
+            apk:
+              sha256: 20321ee0dc24249b60e2d49ec4a66f178f688bd0b0e6e38098a4a861bfd7b0f6
   - package: com.ups.mobile.android
     signature:
       - fingerprint: 18:6B:F3:89:70:3E:CD:05:60:20:08:3D:97:DC:F0:89:06:1B:58:19:6E:D7:20:8F:D9:C4:AC:F9:60:BD:19:FB
@@ -22860,6 +23347,17 @@ packages:
               sha256: 215f005994efed4a55e10708132ae41543ab7af48d5409d38c634090cfa15768
   - package: com.waist.line
     signature:
+      - fingerprint: 37:16:B3:9A:07:11:C9:19:79:3D:3D:39:D3:BD:F0:3D:BD:05:CF:4D:8F:36:86:5A:C4:D5:EB:AD:85:78:4B:E5
+        sources:
+          - name: Direct APK Link
+            issue: GH-4612
+            apk:
+              sha256: 7870e08d3e8ef07159549fece8378d2b4da3a98efbbd173a3c0f8128964d7bf1
+              link: https://github.com/davidhealey/waistline/releases/download/3.11.1/waistline-release.apk
+          - name: Google Play
+            issue: GH-4612
+            apk:
+              sha256: d14e02e1eee2de9dcda8a59ad7af2f860653416f8a0d69d2fee2f6e67904b671
       - fingerprint: B8:01:3A:1F:3F:02:E1:BB:5D:00:3F:25:4D:2D:27:48:E8:2A:52:EA:11:E7:66:F4:39:6D:FC:B8:E5:A0:C6:0D
         sources:
           - name: F-Droid
@@ -23322,6 +23820,19 @@ packages:
             issue: GH-5409
             apk:
               sha256: 73ed3dc221b36ac9cc38a490a6cd5640ed3b193507d1d529d91c3d1f2201fc42
+  - package: com.wirelessalien.android.moviedb.full
+    signature:
+      - fingerprint: FF:F2:AC:2B:BF:EA:ED:30:30:51:CA:F1:38:C1:4F:CD:98:0A:92:6F:56:29:65:43:DF:05:C2:55:FD:89:A6:B7
+        sources:
+          - name: Direct APK Link
+            issue: GH-5408
+            apk:
+              sha256: b82d0ae4b3d01e6bb0f8b278f5a0a5b20394ef587876dab704ecf248dea841a3
+              link: https://github.com/WirelessAlien/MovieDB/releases/download/v4.8.1/showcase-v4.8.1-plus.apk
+          - name: Google Play
+            issue: GH-5408
+            apk:
+              sha256: d90be8974e7de2b48ecd2ccd2c0f243bae39a2723894c8354fab06c8a5d486da
   - package: com.wirelessalien.zipxtract
     signature:
       - fingerprint: FF:F2:AC:2B:BF:EA:ED:30:30:51:CA:F1:38:C1:4F:CD:98:0A:92:6F:56:29:65:43:DF:05:C2:55:FD:89:A6:B7
@@ -23607,6 +24118,19 @@ packages:
             issue: GH-7950
             apk:
               sha256: c64a56fbe83632f74a62c2bd507a05bc84e13f4b1b6733a5c56fba9d78aa6416
+  - package: com.xmrchat.xmrpod
+    signature:
+      - fingerprint: 92:74:4D:DA:05:9C:EE:0D:25:8B:18:65:37:6E:57:F3:3D:67:D4:B2:F9:2A:E7:85:70:74:E9:B3:90:C3:A6:1C
+        sources:
+          - name: Direct APK Link
+            issue: GH-4299
+            apk:
+              sha256: 0e4cea7a4c82b597e4e5d11cfd598af85668d66c146f25d36c056e2aa2aacf5b
+              link: https://github.com/XMRChat/XMRPod/releases/download/xmrpod-v0.1.11/xmrpod-0.1.11.apk
+          - name: F-Droid
+            issue: GH-4299
+            apk:
+              sha256: c625906c6af5747598546f2eb9ca6ee2b8ea4e86fed3c99c7bb8a9298156e939
   - package: com.xnotes
     signature:
       - fingerprint: 21:64:E5:52:E1:0D:91:7D:7D:B6:1D:D6:D6:62:59:E0:A4:99:78:4F:FC:69:CD:13:85:91:18:F5:B8:C6:EA:94
@@ -23710,6 +24234,19 @@ packages:
             issue: GH-5785
             apk:
               sha256: 3e6821a8b69ede3ee5cb5540c966ed20810550903753c7978496adc78fbc1d21
+  - package: com.yinmik.waterquality
+    signature:
+      - fingerprint: 8D:1F:85:DF:F1:9A:53:EA:06:BA:DA:B8:4C:A4:94:CE:93:A5:0A:D0:3F:64:21:41:A1:42:4F:54:96:3D:32:27
+        sources:
+          - name: Direct APK Link
+            issue: GH-5883
+            apk:
+              sha256: d8b3df29f80157c9ddc00082388dc09777b1fb123c990ad2391d9e5503c88e5f
+              link: https://gitlab.com/hc51t/WaterQualityApp/-/releases/v1.0/downloads/app-release.apk
+          - name: F-Droid
+            issue: GH-5883
+            apk:
+              sha256: d8b3df29f80157c9ddc00082388dc09777b1fb123c990ad2391d9e5503c88e5f
   - package: com.yinzcam.nba.spurs
     signature:
       - fingerprint: |-
@@ -24285,6 +24822,17 @@ packages:
               sha256: dc0a2b4e7f158386b2665fcdb6b1fe354c5a8bf3215396d5fe0d50e023342000
   - package: de.arnowelzel.android.periodical
     signature:
+      - fingerprint: 06:1A:A3:E1:48:C6:3F:5B:43:3A:52:46:8B:B0:EC:14:0E:B6:77:7E:AA:04:A6:CA:CA:2B:4C:DB:39:23:A1:F8
+        sources:
+          - name: Direct APK Link
+            issue: GH-2472
+            apk:
+              sha256: 6f4fafa690c2837800e9e3d7306c2f17cef49ddcf80fb798bf4a94d181df4322
+              link: https://codeberg.org/askaaron/periodical/releases/download/1.94/Periodical.apk
+          - name: Google Play
+            issue: GH-2472
+            apk:
+              sha256: aefe928cd40acd823dcea5afbaebfdc74492b719e28808a5bd0cb9ac252b1809
       - fingerprint: EF:16:EF:5F:EE:58:B3:F0:96:4F:DD:69:32:70:52:4A:78:55:13:4E:B5:3C:13:D0:20:65:FF:C8:76:DB:AF:01
         sources:
           - name: F-Droid
@@ -24380,6 +24928,19 @@ packages:
             issue: GH-1613
             apk:
               sha256: b7ca5feeffd686468b0a0d23c236c15616664034ce474e6bc097faf9c5e229d1
+  - package: de.blinkt.openvpn
+    signature:
+      - fingerprint: B2:64:83:EA:68:FB:0A:B6:CD:51:42:0C:7E:5E:84:BB:28:B9:80:D8:70:36:22:2F:69:27:B3:61:C7:CB:A9:02
+        sources:
+          - name: Direct APK Link
+            issue: GH-5729
+            apk:
+              sha256: 9ef3ed90f7d0749df62977737034cb4435362e36b0567c6400ffd247b8a9483e
+              link: https://github.com/schwabe/ics-openvpn/releases/download/v0.7.65/ics-openvpn-0.7.65.apk
+          - name: Google Play
+            issue: GH-5729
+            apk:
+              sha256: db7a59a32f95bca3d0e945f6c749fabcca211f695a986181032db633b2181463
   - package: de.christinecoenen.code.zapp
     signature:
       - fingerprint: 3D:6D:0B:90:23:28:BE:2B:DD:A7:67:86:14:4E:EA:3E:35:32:2C:BD:31:CF:7F:47:B6:D9:DA:2E:39:88:B4:A0
@@ -24702,6 +25263,19 @@ packages:
             issue: GH-6378
             apk:
               sha256: 1bad8d831e7ee154f690c85f9e25e5782d75b1763b9d175993d01492176a7ca2
+  - package: de.godisch.potillus
+    signature:
+      - fingerprint: 75:06:F1:71:84:B3:1A:2D:67:62:13:05:D1:90:A7:3E:49:78:06:B3:9F:7D:64:46:3F:F5:DB:C0:AF:D8:31:7B
+        sources:
+          - name: Direct APK Link
+            issue: GH-5413
+            apk:
+              sha256: c15df95b792b1d544779022864ea1215d82a755570a3dffb4fe78adbef7e3924
+              link: https://gitlab.com/godisch/potillus/-/releases/v0.85.0/downloads/de.godisch.potillus_96.apk
+          - name: F-Droid
+            issue: GH-5413
+            apk:
+              sha256: c15df95b792b1d544779022864ea1215d82a755570a3dffb4fe78adbef7e3924
   - package: de.goork.mapflip
     signature:
       - fingerprint: 41:FF:BC:0C:AF:78:F9:8B:FA:9E:60:72:A2:D3:AF:83:AB:F0:6B:AD:02:33:10:9C:2B:FF:63:82:B3:51:F1:9B
@@ -25044,6 +25618,23 @@ packages:
             issue: GH-7563
             apk:
               sha256: 2cf860567c91353ab2c20629eb9b970d60c08feb5845eed79cb50bdf38831291
+  - package: de.kitshn.android
+    signature:
+      - fingerprint: 5D:1A:9A:D4:16:24:6D:76:75:3F:51:57:7E:00:CD:6D:72:DC:7C:3F:36:F5:F3:EC:1F:CB:DB:2B:C8:DD:31:7D
+        sources:
+          - name: Direct APK Link
+            issue: GH-4654
+            apk:
+              sha256: b76a907185c960ac3900dbc4da05d86fc267bbcb6ed3c091625181398f42ec04
+              link: https://github.com/aimok04/kitshn/releases/download/v2.1.1/android-release.apk
+          - name: F-Droid
+            issue: GH-4654
+            apk:
+              sha256: aef836c0d76f79218c05947ea5a5141becbc81b7b00b554fefebc86d32c8a6d2
+          - name: F-Droid (IzzyOnDroid)
+            issue: GH-4654
+            apk:
+              sha256: aef836c0d76f79218c05947ea5a5141becbc81b7b00b554fefebc86d32c8a6d2
   - package: de.knollfrank.extensionsformaps
     signature:
       - fingerprint: 45:C5:B9:2E:10:78:76:F5:8F:02:03:E7:95:DD:FB:01:7D:1F:D3:D1:72:62:8E:E3:CB:C1:47:0E:25:39:98:8E
@@ -25173,6 +25764,19 @@ packages:
             issue: GH-2861
             apk:
               sha256: d025acc9ad4efe02d1a405574aa0c22af2f9269628dcca8b4f50d08b0ff947ec
+  - package: de.metaviewsoft.chordprogressionhelper
+    signature:
+      - fingerprint: 3E:0F:C9:23:2A:3B:78:B0:6D:02:A9:84:D4:10:F0:F2:11:43:1B:19:F2:80:0C:8A:60:C6:92:9E:09:D6:8C:96
+        sources:
+          - name: Direct APK Link
+            issue: GH-5572
+            apk:
+              sha256: 176d3f8f9e7bfedb1626ad7e6e8522ac6e4b1d0f91cce09b22962c4bc289c31f
+              link: https://gitlab.com/metaview/ChordProgressionHelper/-/releases/v1.02/downloads/app-release.apk
+          - name: F-Droid
+            issue: GH-5572
+            apk:
+              sha256: 176d3f8f9e7bfedb1626ad7e6e8522ac6e4b1d0f91cce09b22962c4bc289c31f
   - package: de.michelinside.glucodatahandler
     signature:
       - fingerprint: 6B:D6:31:06:CC:91:CF:62:BF:0B:16:4A:28:E5:DB:23:A8:05:5E:87:D9:DB:DD:50:B2:DC:76:0B:B3:7B:33:71
@@ -25316,6 +25920,13 @@ packages:
               sha256: 1650163916329cf61bd5350d6bbc20a43935d937c7fde345e997b8a4bee946f8
   - package: de.oeffisounds.app
     signature:
+      - fingerprint: 84:55:96:DD:44:23:67:22:A9:EC:8D:5B:E4:50:8E:6F:E2:78:87:CC:C3:5C:39:14:F5:75:F2:50:E1:8F:58:74
+        sources:
+          - name: Direct APK Link
+            issue: GH-2875
+            apk:
+              sha256: e63753de97ca0166479dfa58831d3282f9e1950474f6efc3b8b2ca2aa8fce38d
+              link: https://github.com/thrillfall/OeffiSounds/releases/download/2.8.3/app-free-release.apk
       - fingerprint: B7:72:65:AB:88:7A:80:E9:8E:8C:42:58:20:06:D5:DA:7E:AD:77:41:03:9A:EB:30:D0:39:17:8A:7D:2D:FB:66
         sources:
           - name: F-Droid
@@ -25553,6 +26164,19 @@ packages:
             issue: GH-4734
             apk:
               sha256: 0b624134ce3ac72cfd0b296348a4469c34acaf6de07528a0cec98fd68bcdb156
+  - package: de.schwarz.boardgamepal
+    signature:
+      - fingerprint: 23:5B:37:1A:24:7F:B6:9C:F5:92:08:87:F8:26:B9:BE:34:FB:27:7B:08:F6:22:E0:2B:41:7E:F1:7F:E1:22:05
+        sources:
+          - name: Direct APK Link
+            issue: GH-4835
+            apk:
+              sha256: a98b1fcf2db09e60711e5628901b652b4f1eb11f2a9c37fe24dd108c171397d4
+              link: https://gitlab.com/api/v4/projects/85361330/packages/generic/boardgamepal/v1.1/boardgamepal.apk
+          - name: F-Droid
+            issue: GH-4835
+            apk:
+              sha256: 2df7495ef0ceffd0c18f570f718facd5138a419c00376db5f1d13580298d4599
   - package: de.sdirekt.carriertech.kundenportal
     signature:
       - fingerprint: C9:00:19:B4:4B:76:95:07:A6:DA:7B:B3:E7:09:12:EA:EE:D3:4F:6A:2E:47:82:1B:A0:F3:71:6D:81:36:EC:38
@@ -25715,6 +26339,19 @@ packages:
             issue: GH-8338
             apk:
               sha256: 86add9418665be520d5980a8e2286c7326543ca2ef1c668c8ca365fb3c2c6744
+  - package: de.syss.MifareClassicTool
+    signature:
+      - fingerprint: 5E:03:81:AC:F0:B2:A7:7C:A0:BF:88:D5:6E:39:F6:2E:71:86:31:BF:F2:64:4F:36:F0:0D:8A:CD:A6:5A:5C:E2
+        sources:
+          - name: Direct APK Link
+            issue: GH-4939
+            apk:
+              sha256: 63f1623e620864caa4134c509e08c9ec0d948b748cdedc8740fe4afd5cb19252
+              link: https://github.com/ikarus23/MifareClassicTool/releases/download/v4.3.1/MifareClassicTool-4.3.1.apk
+          - name: Google Play
+            issue: GH-4939
+            apk:
+              sha256: d97fbd7e6fe0c5d004e64b46559ef5d2019c7fb66a07fbb98996bad9a180d121
   - package: de.szalkowski.activitylauncher
     signature:
       - fingerprint: 20:15:70:9D:51:9F:D6:86:B1:E3:7B:33:4F:12:08:2C:BA:FC:B9:F5:12:6A:68:A2:5B:17:20:43:EB:B5:81:DE
@@ -26284,6 +26921,19 @@ packages:
             issue: GH-2991
             apk:
               sha256: f84a2018608b28a0764a8b3b0599898a1974d289aad9be6766c7b195f5f61812
+  - package: dev.bikram.obtainx
+    signature:
+      - fingerprint: 64:37:E8:BE:94:51:BD:7D:02:21:55:11:D3:E5:04:A8:8C:50:BE:72:B6:DD:05:AC:4B:5B:87:F5:A2:05:B6:87
+        sources:
+          - name: Direct APK Link
+            issue: GH-2977
+            apk:
+              sha256: 8066964ca7034b962cbfb0f4578cd1d3a4c9d437fb9c9acb3053177c07521837
+              link: https://github.com/bikram-agarwal/ObtainX/releases/download/v2.9.1/ObtainX-v2.9.1-arm64-v8a.apk
+          - name: F-Droid
+            issue: GH-2977
+            apk:
+              sha256: 103b963d96095143529889749a62d43921cf7480f83ae98397d9256ef832b5da
   - package: dev.bikram.remember.gh
     signature:
       - fingerprint: 64:37:E8:BE:94:51:BD:7D:02:21:55:11:D3:E5:04:A8:8C:50:BE:72:B6:DD:05:AC:4B:5B:87:F5:A2:05:B6:87
@@ -26611,6 +27261,19 @@ packages:
             issue: GH-6125
             apk:
               sha256: e69e34190c31b8a302527cfa416e2cf73f01edeee5b7d9198671e82f1ec931de
+  - package: dev.hloth.zaragoza_tarjeta_bus
+    signature:
+      - fingerprint: 91:2F:05:28:EE:3B:F5:FB:4E:18:BA:1A:07:EC:E9:88:69:98:E0:3B:5A:FA:3F:9C:80:64:31:CF:57:E3:B0:F3
+        sources:
+          - name: Direct APK Link
+            issue: GH-5298
+            apk:
+              sha256: bc8e5d75db99ad141bc76a6c4a8130a2c9455a48183cb1e9458d01b773648843
+              link: https://git.hloth.dev/hloth/zaragoza-tarjeta-bus-android/releases/download/v1.2/zaragoza-tarjeta-bus-android-v1.2.apk
+          - name: F-Droid
+            issue: GH-5298
+            apk:
+              sha256: 0a44d03695fdfc3af75172ef8c7e1b8d13553994c26985b412f116868fac2120
   - package: dev.imranr.obtainium
     signature:
       - fingerprint: B3:53:60:1F:6A:1D:5F:D6:60:3A:E2:F5:0B:E8:0C:F3:01:36:7B:86:B6:AB:8B:1F:66:24:3D:A9:6C:D5:73:62
@@ -26639,6 +27302,19 @@ packages:
             issue: GH-211
             apk:
               sha256: fbab1c450c807f44e45e90f02b95ed8733866faaa6df33d54bdaae3fb59d1856
+  - package: dev.ioanm.fissh
+    signature:
+      - fingerprint: 23:AA:15:15:2D:E3:B3:AE:61:0E:27:35:67:BA:22:0F:5D:B3:D6:CD:FF:0F:EB:0A:27:5C:DF:9F:AC:D6:38:33
+        sources:
+          - name: Direct APK Link
+            issue: GH-4746
+            apk:
+              sha256: 9ad918d780e3b95e043e064d4eb9e015ceea29c84632550d4acc7debd9598e5b
+              link: https://www.ioanm.dev/Get-FiSSH/FiSSH-7.1.apk
+          - name: F-Droid
+            issue: GH-4746
+            apk:
+              sha256: b0c31cc794de239b38e7b7844610697108eab916d44d2641b0de2a57440d6404
   - package: dev.itsvic.parceltracker
     signature:
       - fingerprint: 35:87:8A:7B:D1:03:9F:1D:8D:FE:6B:1F:D4:ED:5D:F2:9A:FC:93:1B:3E:56:1C:D0:65:44:8D:5E:E0:BD:77:62
@@ -27849,6 +28525,17 @@ packages:
               sha256: a2fe8b7c713fc7ff62d248b2d8608299a0eeaa2fa030e2c6bfb12c6f5d229928
   - package: eu.weblibre.gecko
     signature:
+      - fingerprint: 8F:52:6E:1E:53:D6:BD:4D:FB:F4:F4:B9:3C:2A:91:EC:B5:CB:8D:A5:E1:4A:D9:4C:25:70:E1:E3:C7:13:52:7F
+        sources:
+          - name: Direct APK Link
+            issue: GH-6135
+            apk:
+              sha256: 62917fc6c835d46468517f0397456ee11f16736b1b0502d229cc97440edb3ada
+              link: https://github.com/FaFre/WebLibre/releases/download/v0.30.0/app-stable-armeabi-v7a-release.apk
+          - name: Google Play
+            issue: GH-6135
+            apk:
+              sha256: 53eb5b283b79e8bb17ed2453e834fb1cc5651a42c2814a0854a00d94976f9018
       - fingerprint: BB:2A:97:F5:61:53:35:C9:E5:7C:86:6F:1C:30:ED:4F:D7:D7:BD:DC:BC:BC:06:68:FE:93:A5:79:17:3D:3D:2D
         sources:
           - name: F-Droid
@@ -28114,6 +28801,19 @@ packages:
             issue: GH-2804
             apk:
               sha256: 28cac8592eeda156b2c343d83daba87ed4deab9109e2365225b6f51371d95d80
+  - package: fr.framagit.jeromeo.etagere
+    signature:
+      - fingerprint: 12:7F:80:7D:D5:3B:0B:44:26:34:60:D4:5B:B4:AB:F0:10:C9:9E:93:E8:FD:D4:03:9C:4A:41:5A:98:D5:70:E4
+        sources:
+          - name: Direct APK Link
+            issue: GH-5508
+            apk:
+              sha256: ff589e0f3fdd5d0184bc8c455053c9c8ac8c74ef59be12b41240cc5e03ab3b1b
+              link: https://framagit.org/android1/etagere/-/releases/v1.0/downloads/etagere-release.apk
+          - name: F-Droid
+            issue: GH-5508
+            apk:
+              sha256: 5e70832895fbd6935ffa18f5f35cea44521b4baaed57780fd748f3694a2c129d
   - package: fr.free.nrw.commons
     signature:
       - fingerprint: 31:C2:60:36:78:DF:BB:B2:97:8B:22:32:5E:76:3C:10:43:6C:83:62:75:7D:26:4E:C2:DD:3E:21:DA:BD:3F:52
@@ -28186,6 +28886,19 @@ packages:
             issue: GH-4731
             apk:
               sha256: c8d7f3fb4adec776d1d63cc58e654ecea97ad8471918e0ee44fbe462482ef4fa
+  - package: fr.kanis.foldio
+    signature:
+      - fingerprint: 0A:21:E9:7E:FE:B7:09:A5:BC:58:34:10:48:06:76:5D:56:61:A0:EE:1B:82:CB:17:7D:26:42:BF:07:C2:37:1A
+        sources:
+          - name: Direct APK Link
+            issue: GH-4660
+            apk:
+              sha256: 0c2db163812426edbe1cf5d6e64bf3d95bc88b58f2bb069306174b64ad787607
+              link: https://gitlab.com/api/v4/projects/82645338/packages/generic/foldio/v1.1.0/Foldio-1.1.0.apk
+          - name: F-Droid
+            issue: GH-4660
+            apk:
+              sha256: d9c042b210b952db6dd9d7dfea8d72fc62422b4b4439a794d46cb9df920de261
   - package: fr.kooksession.app
     signature:
       - fingerprint: C8:35:68:CF:12:E6:DD:03:81:FA:97:CD:64:17:27:44:FD:44:7B:50:76:76:E3:FD:60:4E:60:E1:26:D4:F3:0E
@@ -29394,6 +30107,19 @@ packages:
             issue: GH-6612
             apk:
               sha256: c941775c9200514d7c2d4ccfc693ef9b3974dbc6be9893c22752a2f7ce07ad5f
+  - package: io.github.danxi_dev.dan_xi
+    signature:
+      - fingerprint: 8D:3A:9A:8E:C8:37:34:39:3C:78:88:0A:62:F8:56:BC:9F:E1:A3:8D:8E:80:E0:BC:15:15:D8:CB:F1:8D:C1:8A
+        sources:
+          - name: Direct APK Link
+            issue: GH-5726
+            apk:
+              sha256: b63eba4c01b398e4e482be4831e573face188a8da2c18b695da18d32efd8fb33
+              link: https://github.com/DanXi-Dev/DanXi/releases/download/v1.5.3/DanXi-1.5.3-release.android.apk
+          - name: Google Play
+            issue: GH-5726
+            apk:
+              sha256: 249879555a71b0eaf79381f7bd6bfe9ab01fb07cf0060a8259da8782164ba3bc
   - package: io.github.dcmcand.gymlog
     signature:
       - fingerprint: 65:74:C5:FD:76:58:26:57:92:B3:42:C5:32:46:20:5F:74:3F:DC:BF:A3:5D:DF:02:55:E0:88:5E:30:B9:E4:B7
@@ -29686,6 +30412,19 @@ packages:
             issue: GH-3520
             apk:
               sha256: c4441513da770dd82e042ec9c10361333ca82177a4eb668b1236992e1044b956
+  - package: io.github.herrerad85.tallybook
+    signature:
+      - fingerprint: 74:CA:7D:50:87:67:94:32:01:BC:9E:1E:FE:14:2F:61:8A:34:7D:57:16:8F:8D:87:83:5F:F9:A0:48:71:2D:E9
+        sources:
+          - name: Direct APK Link
+            issue: GH-5061
+            apk:
+              sha256: 2392f566ee957dc4ab03c4aa278bd03d7f8cdc3e730a18a7f54fce763b02aed7
+              link: https://github.com/herrerad85/moneywallet/releases/download/v1.6.0/Tallybook-1.6.0-floss-osm.apk
+          - name: F-Droid
+            issue: GH-5061
+            apk:
+              sha256: effa5f285224c26046c19028c5392feee786b06f93d59e077d018e2e918425b7
   - package: io.github.ifa.glancewidget
     signature:
       - fingerprint: 97:38:BF:53:13:43:04:D8:7B:F2:12:E4:45:C1:74:EC:25:36:5F:A4:43:16:B1:8B:88:63:0E:C7:B9:05:A4:EB
@@ -30148,6 +30887,19 @@ packages:
             issue: GH-7895
             apk:
               sha256: 988b136573a7d0376ed79d379f962b1c0971a5fc1f81023c3a1f5d7895057a95
+  - package: io.github.picocrypt_ng.picocrypt_ng
+    signature:
+      - fingerprint: E2:F2:A9:71:23:1A:A0:B8:68:82:C6:3B:87:B6:89:C7:16:32:C6:D5:51:68:B1:CE:85:69:52:D0:7F:61:72:B7
+        sources:
+          - name: Direct APK Link
+            issue: GH-5342
+            apk:
+              sha256: d84d18f67501ccb204985a844ed51cbc882e0314d78c3970afaf0daa177c6c0c
+              link: https://github.com/Picocrypt-NG/Picocrypt-NG/releases/download/2.18/Picocrypt-NG-android-arm64-v8a.apk
+          - name: F-Droid
+            issue: GH-5342
+            apk:
+              sha256: c43e8d61a8f4dbd17248417e8296f057887f049cae7e4f217ac8fdfbef47623e
   - package: io.github.pintofi.beanbook.expert
     signature:
       - fingerprint: D7:03:9D:79:B2:AF:A3:FF:C8:1A:EB:A7:BC:8D:BF:45:A7:3B:07:B9:4F:98:2C:A9:13:D6:50:28:B9:B2:FF:55
@@ -30174,6 +30926,23 @@ packages:
             issue: GH-6367
             apk:
               sha256: 9c7a65d021fd4046d9412ff9ad0bdedac87335db5f31eaa71b271b225647ca42
+  - package: io.github.quillpad
+    signature:
+      - fingerprint: 3C:2B:48:EE:CE:ED:98:E7:0A:33:D2:1D:3E:9F:F6:19:33:43:A1:DD:DC:BB:9C:C0:76:B8:59:D3:6C:DE:AE:6A
+        sources:
+          - name: Direct APK Link
+            issue: GH-5244
+            apk:
+              sha256: 4acd9c1dca1844ec941f336135988313346cd2117cbdf4e8b53b6acc8f02d307
+              link: https://github.com/quillpad/quillpad/releases/download/v1.5.13/quillpad-1.5.13.apk
+          - name: F-Droid
+            issue: GH-5244
+            apk:
+              sha256: 2a04f693f760084058896551f7cb1dd6b6c0149ea8ddfabde8a09aeb8960996d
+          - name: Google Play
+            issue: GH-5244
+            apk:
+              sha256: db50290cc37e0eb77941cfcca28d1981b061c756a9d1f77bc7d67544b66e40b5
   - package: io.github.rajnishkmehta.dhwanicontrol
     signature:
       - fingerprint: 05:0A:42:11:30:20:95:89:AC:72:BD:F2:56:49:FF:74:FA:14:87:20:A1:4E:8D:82:B9:5B:25:1A:D5:77:ED:03
@@ -30731,6 +31500,19 @@ packages:
             issue: GH-7553
             apk:
               sha256: c27eec8e6e63171f57dc33af75d2b1d57f5419e6ba4005426f9a71c5e57f831a
+  - package: io.gitlab.jrock902.cypherleaf
+    signature:
+      - fingerprint: 83:BF:99:BF:D1:5C:B6:A5:57:EC:6F:FB:7F:46:99:1A:DB:88:AF:6D:2E:C4:A1:E8:9B:59:EC:AE:EA:F6:4F:56
+        sources:
+          - name: Direct APK Link
+            issue: GH-5396
+            apk:
+              sha256: 873214be8ae15dca1313c9f47eebdbee70ce7b5bf0ead6b208838a5344161567
+              link: https://gitlab.com/Jrock-902/smart_notes/-/releases/1.0.1/downloads/app-32-release.apk
+          - name: F-Droid
+            issue: GH-5396
+            apk:
+              sha256: b51a1794d38aa001a75160c48cbadfcca38f55b3642efb09b345c055b203cd94
   - package: io.gitlab.libre_librivox_listener
     signature:
       - fingerprint: 5A:23:99:44:CC:A0:F2:45:13:03:BD:03:15:88:DD:0D:D0:BC:63:F1:17:83:E6:2F:39:B7:9A:A3:7B:D5:F0:7C
@@ -30752,6 +31534,19 @@ packages:
             issue: GH-7915
             apk:
               sha256: 4cede0e4b75390b76773bd8aea70a60ad69a830474c050e763d3ae3424029ae5
+  - package: io.gitlab.the_phoenix_project0.whisper_noise
+    signature:
+      - fingerprint: 79:E1:76:B9:5E:29:D2:D5:28:95:14:49:43:94:D8:0B:22:0B:D1:08:36:C1:8B:D4:28:F5:F4:08:41:BD:54:49
+        sources:
+          - name: Direct APK Link
+            issue: GH-5560
+            apk:
+              sha256: fbdc3365265043960b426fccb0b20581e082114439eb0483644a5a857c53d8c7
+              link: https://gitlab.com/the-phoenix-project0/whisper-noise/-/releases/v3.0.0/downloads/app-arm64-v8a-release.apk
+          - name: F-Droid
+            issue: GH-5560
+            apk:
+              sha256: e2fc5cc84547fa76ea5bd59c5abbf77b5aee4c387be4e42e180f50c469df7e99
   - package: io.heckel.ntfy
     signature:
       - fingerprint: 6E:14:5D:7A:E6:85:EF:F7:54:68:E5:06:7E:03:A6:C3:64:54:53:34:3E:4E:18:1D:AC:8B:6B:17:FF:67:48:9D
@@ -30897,6 +31692,19 @@ packages:
             issue: GH-6194
             apk:
               sha256: d6ebf47f6493404b5013238286c8f2b403ed592cd4687c44f7f8fcc688a76759
+  - package: io.paperterm.app
+    signature:
+      - fingerprint: A7:39:8F:BD:4C:39:D9:AB:DD:AB:06:E5:B3:B6:3D:A0:7E:AB:B0:24:68:A7:28:31:99:68:D4:31:D5:3D:8F:3E
+        sources:
+          - name: Direct APK Link
+            issue: GH-4742
+            apk:
+              sha256: 6f40ce89a3c7e4f0a292204d29285072fa946841ab253ddcdfefa50ed74f7cbd
+              link: https://gitlab.com/api/v4/projects/84814538/packages/generic/paperterm/0.1.2/paperterm-0.1.2.apk
+          - name: F-Droid
+            issue: GH-4742
+            apk:
+              sha256: 6f40ce89a3c7e4f0a292204d29285072fa946841ab253ddcdfefa50ed74f7cbd
   - package: io.pcontacts.app
     signature:
       - fingerprint: 39:21:A4:4B:D8:0B:B8:F4:A2:BA:E8:0A:1C:AB:D5:85:D0:83:53:CD:EB:54:D8:07:E4:D1:AC:A8:AB:09:93:66
@@ -31286,6 +32094,17 @@ packages:
             issue: GH-4350
             apk:
               sha256: 5606e03804b6316c18b4412b9e87616da75a5c66e24b44e92412665b4ee6e29f
+      - fingerprint: B6:43:AC:79:12:72:FE:45:8C:51:58:24:A8:D3:28:88:B8:8C:AB:78:44:C2:7A:51:4D:6F:79:D6:FD:02:13:EF
+        sources:
+          - name: Direct APK Link
+            issue: GH-5220
+            apk:
+              sha256: 48212ec143c7958b843d0bcbc5bc7fca87cd97b0e086afac966327f78c3293d3
+              link: https://github.com/rignaneseleo/SlimSocial-for-Facebook/releases/download/26.08.29%2B125/SlimSocial_for_Facebook_v26.08.29+125.apk
+          - name: Google Play
+            issue: GH-5220
+            apk:
+              sha256: 9840849a7bfc0522bcb4dd2fe561cf2efb792696bc3d3cfc9827dd0f79ee5106
   - package: it.trenirt
     signature:
       - fingerprint: 6D:C3:22:4C:91:BF:51:B3:4B:9B:5C:9C:73:8A:1A:EC:9B:A0:05:CB:58:51:6D:0F:CB:91:B8:52:DA:9F:7B:EE
@@ -31595,6 +32414,19 @@ packages:
             issue: GH-4913
             apk:
               sha256: 12bf89163f2505ebc458115151972d883c31ad68b3fcae51b3a2818b0baaafc8
+  - package: lu.knaff.alain.saf_sftp
+    signature:
+      - fingerprint: 9E:29:C6:F8:A7:AD:20:38:8B:18:10:E8:38:1B:38:FB:EB:9E:A5:98:F7:91:1F:C7:3A:EA:DB:7C:3C:DA:E6:E6
+        sources:
+          - name: Direct APK Link
+            issue: GH-4616
+            apk:
+              sha256: 3489f6f8c048e72fbc949ea1b1cdb6d874b68348a83f9c7286eb904f6354536d
+              link: https://github.com/AlainKnaff/Android-SFTP-Documents-Provider/releases/download/0.2.24/SFTP-SAF_0.2.24.apk
+          - name: F-Droid
+            issue: GH-4616
+            apk:
+              sha256: b98c9ac6264b4a12d758a02d3abc139aa99235ef0153172fc64748ce55361f7c
   - package: lu.knaff.alain.share_to_folder
     signature:
       - fingerprint: 9E:29:C6:F8:A7:AD:20:38:8B:18:10:E8:38:1B:38:FB:EB:9E:A5:98:F7:91:1F:C7:3A:EA:DB:7C:3C:DA:E6:E6
@@ -32639,6 +33471,19 @@ packages:
               sha256: affa10a5494aad9e31fe25973a3b865a4ad1a4b0ce0d0e8a5cb58966fb52fb5f
           - name: HTTPS Verified Domain
             issue: GH-8671
+  - package: net.kourlas.voipms_sms
+    signature:
+      - fingerprint: 38:53:55:B2:F8:F7:FC:CB:B5:EB:6C:97:A4:CB:8A:4E:B0:E8:B5:CC:D2:45:CE:F4:06:C1:49:5F:7B:B2:26:23
+        sources:
+          - name: Direct APK Link
+            issue: GH-5818
+            apk:
+              sha256: b12eedaae04e71faaae6b51c4da987375117e4a41d2ae991e3e4bf375ed8df99
+              link: https://github.com/michaelkourlas/voipms-sms-client/releases/download/v0.6.32/voipms-sms_0.6.32_release_primary.apk
+          - name: Google Play
+            issue: GH-5818
+            apk:
+              sha256: 13c451ea69c8c755cb4b2fddec1f1dd9d1147befb9c4ec1f78e3764dd2bfc8a7
   - package: net.leodesouza.blitz
     signature:
       - fingerprint: 6D:7F:D2:71:5E:D2:1C:FF:64:08:6D:C5:FC:F8:82:0A:68:5A:79:3E:BD:07:D9:72:16:3D:86:17:2B:AB:BA:75
@@ -32693,6 +33538,17 @@ packages:
               sha256: 7395b9a971f4663aa67dc4e74dd9b0b2d2ac37951f0331b7e845c7daccd108f2
   - package: net.minetest.minetest
     signature:
+      - fingerprint: 53:23:D1:A1:B4:F6:8B:E9:76:39:EE:C6:67:ED:F7:E4:E1:74:1A:8C:F5:22:3D:17:92:DA:5D:1F:1D:6E:41:A7
+        sources:
+          - name: Direct APK Link
+            issue: GH-3460
+            apk:
+              sha256: 5d2952a36c25fe2513d6b72612f2742d645c63452293e7ed13a8bf0e9baf912f
+              link: https://github.com/luanti-org/luanti/releases/download/5.16.1/luanti-5.16.1-armeabi-v7a.apk
+          - name: Google Play
+            issue: GH-3460
+            apk:
+              sha256: a271d73a9f07bdf573f0647712c3c00be20237483a0ff9d2fbc4970ef641a6fc
       - fingerprint: E7:D6:04:7C:1D:75:71:98:11:B3:17:96:4A:4A:B1:C0:AD:3B:00:3B:C3:B8:B3:D7:29:25:B4:D6:05:CA:45:EE
         sources:
           - name: F-Droid
@@ -32948,6 +33804,19 @@ packages:
             issue: GH-6738
             apk:
               sha256: 6885f957ea8571990691b96ae3665a02d9c60aedc45609239c874d5d9b0a23b8
+  - package: net.quietrebellion
+    signature:
+      - fingerprint: 58:67:E5:5F:06:B2:71:ED:44:40:86:5C:54:E6:4D:F6:6B:EA:1C:56:0A:63:B8:26:4D:FF:07:70:C7:17:FE:4D
+        sources:
+          - name: Direct APK Link
+            issue: GH-4246
+            apk:
+              sha256: 526dec958cc2f27f7501792079cd5b30122fedf438bbeeb7afced11faf717fa9
+              link: https://github.com/MadEyez/quietrebellion/releases/download/android-v0.7/quietrebellion-0.7.apk
+          - name: F-Droid
+            issue: GH-4246
+            apk:
+              sha256: 526dec958cc2f27f7501792079cd5b30122fedf438bbeeb7afced11faf717fa9
   - package: net.retiolus.natinfo
     signature:
       - fingerprint: 85:94:5C:40:3D:F0:7D:AD:13:5A:C1:2A:CC:5D:1C:31:BD:D8:8E:C2:80:9C:81:F7:2B:9E:63:C4:88:E0:DE:54
@@ -33062,6 +33931,19 @@ packages:
             issue: GH-984
             apk:
               sha256: d01492218e64ddbb284e4bde71ecd28d261e975d345090642661af94da512801
+  - package: net.timelegend.chaka.viewer.app
+    signature:
+      - fingerprint: 79:6E:8A:D5:32:D0:BB:C9:C7:CA:0D:E3:90:FA:E0:2B:86:C3:73:10:7D:07:A8:69:06:FF:7F:3D:E6:F0:80:91
+        sources:
+          - name: Direct APK Link
+            issue: GH-6192
+            apk:
+              sha256: c4e841b78a83b60df2f190bdbeeb8fa1987f029e3b831dac3f8720af32df96dc
+              link: https://github.com/elementdavv/chaka/releases/download/v1.27.1a.27/app-armeabi-v7a-release.apk
+          - name: F-Droid
+            issue: GH-6192
+            apk:
+              sha256: 3d3b1ad05b46ce3e32b4887c8c83bce383beb1cef4f8c9029c64ae7e6a2954a6
   - package: net.typeblog.shelter
     signature:
       - fingerprint: 2D:48:37:13:4F:35:19:A1:1D:10:46:30:ED:42:A4:A7:95:F4:AB:23:27:E1:C9:89:9C:BE:BF:BF:89:AB:A4:83
@@ -33355,6 +34237,19 @@ packages:
             issue: GH-8410
             apk:
               sha256: a80eeb0b2b8848c659f0d3efc381bc92b113107a884f7f6fdbbf878d5adc8f4c
+  - package: nl.renzit.emborg
+    signature:
+      - fingerprint: F2:36:AA:1E:DF:C6:B7:69:80:15:41:CC:94:6F:6A:8A:EC:7A:59:FD:40:27:D4:60:E0:29:14:0D:CE:22:5A:E0
+        sources:
+          - name: Direct APK Link
+            issue: GH-4708
+            apk:
+              sha256: 670bc62a94b85ae090557f7e8ae8dd8a15b01eef5b5615eb964507f21012f2fb
+              link: https://gitlab.com/JohnRenz/emborg/-/releases/v0.4.1/downloads/emborg-0.4.1.apk
+          - name: F-Droid
+            issue: GH-4708
+            apk:
+              sha256: 5ce83e2fbbf8d7faca32f0493539dc22d64f809daef5fa8e94b8ac93d1ff7662
   - package: nl.rijksoverheid.digid.pub
     signature:
       - fingerprint: 3B:90:85:EB:09:26:B0:11:1D:4E:62:2D:5A:5F:81:9F:6F:55:30:F4:F8:F7:84:9E:05:94:B2:CD:3C:AF:F1:7A
@@ -33957,6 +34852,19 @@ packages:
         sources:
           - name: Direct APK Link
             issue: GH-879
+  - package: org.cimbar.camerafilecopy
+    signature:
+      - fingerprint: B9:D1:44:B6:47:93:04:85:EB:B7:6D:55:EE:89:7A:98:54:C2:64:FE:50:B2:20:11:8F:6C:0B:0A:1B:57:89:B3
+        sources:
+          - name: Direct APK Link
+            issue: GH-5329
+            apk:
+              sha256: e91d513808629c6a8d218bdf09cf20aff99248cdb957c7e05b6596e5e73c4593
+              link: https://github.com/sz3/cfc/releases/download/v0.6.8/cfc_arm64_0.6.8_cv4.12.apk
+          - name: Google Play
+            issue: GH-5329
+            apk:
+              sha256: 679a3b23b685c209f89db1a39545e6027ead1a30b4f9e2ca883ac49c088537d7
   - package: org.client.scrcpy
     signature:
       - fingerprint: 42:F5:2B:52:51:54:44:A6:C3:61:CB:9E:72:02:78:41:E4:E2:30:53:B5:E5:37:B6:83:47:70:EA:74:C3:EF:40
@@ -33996,6 +34904,21 @@ packages:
             issue: GH-7424
             apk:
               sha256: 054034a32db2e30d0c624327fc3d5e8b8750316d9c096846f3d5461b6b549baa
+  - package: org.comunes.tane
+    signature:
+      - fingerprint: DD:FA:E4:32:09:1B:82:48:A8:A4:A1:B3:53:48:7F:A6:26:30:1F:43:57:EF:83:5E:94:EC:31:2F:69:41:8E:38
+        sources:
+          - name: Direct APK Link
+            issue: GH-4464
+            apk:
+              sha256: 46e3943a69a51dc8331b8e2f15fbeb0afbd1cb2601de93c98efadb065995fcb5
+              link: https://git.comunes.org/comunes/tane/releases/download/v0.1.17/app-armeabi-v7a-release.apk
+          - name: F-Droid
+            issue: GH-4464
+            apk:
+              sha256: 2a5bc7cd84aef3d41fa314b3bd9db6101a694b3b28f0060d9e138423ba04fa4a
+          - name: HTTPS Verified Domain
+            issue: GH-4464
   - package: org.connectbot
     signature:
       - fingerprint: 08:78:9B:AD:18:CE:8E:C7:B6:63:7B:5E:70:24:5A:76:3A:E5:02:4F:4D:49:AC:85:32:40:47:FB:06:B5:DA:8A
@@ -34232,6 +35155,11 @@ packages:
     signature:
       - fingerprint: D7:FD:90:58:EF:94:17:6C:4B:F2:21:9A:10:61:8E:AE:57:2C:B7:9B:32:69:B5:A6:DE:C2:C3:76:D0:48:1E:1B
         sources:
+          - name: Direct APK Link
+            issue: GH-5350
+            apk:
+              sha256: 03f1000e4997273e6a90e103017178779a2355304617c5fa9cbb15ed0bdf1916
+              link: https://github.com/btimofeev/UniPatcher/releases/download/v0.17.3/UniPatcher-0.17.3.apk
           - name: Google Play
             issue: GH-7240
             apk:
@@ -34717,6 +35645,15 @@ packages:
             issue: CB-139
             apk:
               sha256: bf2ac2125f9233aef1d83c53859101e403670cea99f85c9eb621cbe2e993c0cc
+  - package: org.frknkrc44.hma_oss
+    signature:
+      - fingerprint: 35:CA:F9:C5:E4:85:9A:36:A7:5A:06:45:B5:E8:FA:F1:6A:DB:DC:48:E2:8A:E3:93:67:1E:6B:85:9E:DF:3D:43
+        sources:
+          - name: Direct APK Link
+            issue: GH-2643
+            apk:
+              sha256: dd5f995a223eac038b0b5147b5cfc69ae911ebcc04e2af5fb0e8a4eb68dbb9de
+              link: https://github.com/frknkrc44/HMA-OSS/releases/download/oss-162/HMA-OSS-oss-162-release.apk
   - package: org.fsociety.vernet
     signature:
       - fingerprint: B0:47:18:2C:87:24:CB:48:DD:0B:87:83:6C:25:B2:9A:9C:87:63:E7:3C:9E:05:30:AC:96:F4:30:5B:FD:DE:AC
@@ -35374,6 +36311,23 @@ packages:
             issue: GH-1098
             apk:
               sha256: 7e6e60c836bcbcc4a58f616fc2984477f94b86c487233261cdf9162edd4c144b
+  - package: org.lyrion.squeezelite
+    signature:
+      - fingerprint: 6A:67:60:9C:D0:5C:37:FA:1E:86:EE:D0:6E:EC:FB:6D:E7:B0:69:E4:21:00:05:BA:AB:A4:38:03:FE:60:85:33
+        sources:
+          - name: Direct APK Link
+            issue: GH-5355
+            apk:
+              sha256: 3b8fe047eb32e46a08e1f7a323356b89540b0fd16a0a1fb8f594b4cea1deab90
+              link: https://github.com/CDrummond/squeezelite/releases/download/0.9.0/squeezelite-0.9.0.apk
+          - name: F-Droid
+            issue: GH-5355
+            apk:
+              sha256: 1868f3507eef89b0f96e130167fdb785cb64ca439cf86caa1df21f437a6ea55b
+          - name: F-Droid (IzzyOnDroid)
+            issue: GH-5355
+            apk:
+              sha256: 1868f3507eef89b0f96e130167fdb785cb64ca439cf86caa1df21f437a6ea55b
   - package: org.magicgrants.skylight
     signature:
       - fingerprint: 15:FA:52:78:85:F7:04:21:10:30:4D:1A:F0:08:81:07:27:09:BD:38:E9:84:2C:AF:9C:D8:9E:08:06:1C:5E:52
@@ -35595,10 +36549,15 @@ packages:
     signature:
       - fingerprint: 7E:54:67:45:82:B3:DA:8A:2C:0F:B5:58:10:06:E6:1C:25:2E:10:24:02:8F:C6:AB:60:9C:28:A4:C3:83:D8:08
         sources:
-          - name: F-Droid
-            issue: GH-6387
+          - name: Direct APK Link
+            issue: GH-5226
             apk:
               sha256: eb5c652c5862e7e44acba51904977ad696fb55a87db692b63c2c91aaa02bf1c1
+              link: https://github.com/pass-with-high-score/ANeko/releases/download/v2.4.4/app-release.apk
+          - name: F-Droid
+            issue: GH-5226
+            apk:
+              sha256: ef4de2a5c7778d0c074087b8ae4d83b288e103bce212c3f57f3a325b4d71ba9b
   - package: org.nsh07.pomodoro
     signature:
       - fingerprint: 07:BE:F3:05:81:BA:EE:8F:45:EC:93:E4:7E:E6:8E:F2:08:74:E5:0E:F5:70:9C:78:B2:EE:67:AC:86:BE:4C:3D
@@ -36041,6 +37000,19 @@ packages:
             issue: GH-6929
             apk:
               sha256: 2f7a7daa7b3c5211f84143929e5cca7d7f77ae30bf7516a9b711e62f98f73f1d
+  - package: org.shano.assistral
+    signature:
+      - fingerprint: C1:25:52:91:60:E8:F8:49:A8:B7:16:51:64:B4:E0:6B:F3:EA:FB:BE:C3:E5:53:00:77:B8:E9:24:94:1D:83:9C
+        sources:
+          - name: Direct APK Link
+            issue: GH-2516
+            apk:
+              sha256: dfc51ce720ada40cf9229eced6a93dd838eeea31951575425cfb48fb4d4b646c
+              link: https://github.com/shano/assistral/releases/download/v3.2.4/assistral-release-3.2.4.apk
+          - name: F-Droid
+            issue: GH-2516
+            apk:
+              sha256: 3c29cd375e90f87255a4e80bdfdfa87296a449c50e33857d5424b3bbd7cf8975
   - package: org.sharkdroid
     signature:
       - fingerprint: 72:59:0F:32:38:29:68:85:B7:D1:A2:B9:B6:00:59:43:50:E5:EA:84:77:27:7E:45:FE:42:22:98:51:96:F1:57
@@ -36498,6 +37470,19 @@ packages:
               sha256: 23c1d44a281ab093d4c1396849428cc28afd43749d6a9d719a9f8741833bb3de
           - name: HTTPS Verified Domain
             issue: GH-1886
+  - package: org.wisso.newpipematerial
+    signature:
+      - fingerprint: 67:73:BA:29:4B:81:12:85:4F:51:32:F9:12:A0:51:5F:E1:D4:3E:A8:61:B6:E6:01:6A:BE:97:04:1A:76:42:B5
+        sources:
+          - name: Direct APK Link
+            issue: GH-4724
+            apk:
+              sha256: 87e4a0fe8ec4b98b6fd0eea01f31c061d29f010161d6223b2ca2a51fec4bb7bf
+              link: https://github.com/wizdom13/WizeStream/releases/download/v1.9.1/wizestream_v1.9.1.apk
+          - name: F-Droid (IzzyOnDroid)
+            issue: GH-4724
+            apk:
+              sha256: 8138828e0a2a381938edb11eca6f0ec2b08443d0299add956ac6161c86f3dcfd
   - package: org.withouthat.acalendar
     signature:
       - fingerprint: 6E:34:34:74:69:12:53:42:81:A9:7D:9D:B0:C0:5D:02:B7:C8:7B:9C:44:86:AA:53:46:58:BD:42:FD:A4:3A:1D
@@ -36742,6 +37727,19 @@ packages:
             issue: GH-4000
             apk:
               sha256: cded938aeea7ccbb0249f8f70b097e037a156efed205e8306fa0b76ddc4b3f57
+  - package: pan.alexander.tordnscrypt
+    signature:
+      - fingerprint: 1E:A0:9E:90:62:28:59:84:FF:E8:96:56:05:ED:AB:8B:01:ED:19:DF:A0:19:C3:14:84:A3:38:2A:CC:C1:9A:CE
+        sources:
+          - name: Direct APK Link
+            issue: GH-2676
+            apk:
+              sha256: 41eb188926317c9c53c6205f0e27ab7b4a5c2b2d71f4a2aa927ecd4fd5077f95
+              link: https://github.com/Gedsh/InviZible/releases/download/v2.7.1-beta/Invizible_Pro__beta_ver.2.7.1_arm64.apk
+          - name: F-Droid (IzzyOnDroid)
+            issue: GH-2676
+            apk:
+              sha256: 569b395e7d932eb70f994398cbf49389f39d7c0146c912c3a201d9db7fc92464
   - package: pan.alexander.tordnscrypt.stable
     signature:
       - fingerprint: 97:7D:4C:A0:2C:A0:B9:49:48:C5:8B:E8:7B:C3:4B:BD:D5:8E:12:35:0D:E0:78:E2:8B:17:FC:DA:17:6B:31:41
@@ -37856,6 +38854,19 @@ packages:
             issue: GH-7543
             apk:
               sha256: 88af0e4ab48d02d08c51f701f224a051edced85eb31abb8d57e50d5e20869f24
+  - package: space.celestia.mobilecelestia
+    signature:
+      - fingerprint: B9:74:D0:E6:8E:03:D9:43:E6:90:9D:46:5A:81:A2:FE:41:DE:76:E3:12:E7:02:92:9D:C8:98:EA:34:75:D5:C1
+        sources:
+          - name: Direct APK Link
+            issue: GH-5464
+            apk:
+              sha256: 5b15ee7b9a0fb72987879dcb230978046c38f8bb52de88a309af3162336f6d23
+              link: https://github.com/celestiamobile/AndroidCelestia/releases/download/26_8_1_rc1/celestia-26.8.1-rc1.apk
+          - name: Google Play
+            issue: GH-5464
+            apk:
+              sha256: 7876980357f41cc55426ee62c56bc717b81c4412721eef70ce1f9b407a0bd539
   - package: space.o4bit.projectasteria.foss
     signature:
       - fingerprint: 93:24:2A:01:77:D9:2D:25:F8:3C:E4:30:06:B8:08:90:0F:08:28:43:00:DC:A3:5C:89:55:09:F7:82:3E:DE:19
@@ -37864,6 +38875,19 @@ packages:
             issue: GH-3574
             apk:
               sha256: b51e5d1271900d65dc4b2d05174ff1b8753d531f58d43748020bcb5bd78ce3ca
+  - package: space.ring0.airheadwaves
+    signature:
+      - fingerprint: DE:01:8A:89:46:87:CC:C2:6A:7E:78:3E:40:A4:A4:1D:08:74:BF:22:AB:44:C2:BA:35:B8:9B:49:B4:2D:6E:CB
+        sources:
+          - name: Direct APK Link
+            issue: GH-5332
+            apk:
+              sha256: d2a5e7b5e5bc187621506521345079bc09266fbf06ece839c9816b633c8234aa
+              link: https://gitlab.com/stephen.mk.brady-group/AirheadWaves/-/releases/v2.0/downloads/AirheadWaves-2.0-3.apk
+          - name: F-Droid
+            issue: GH-5332
+            apk:
+              sha256: d2a5e7b5e5bc187621506521345079bc09266fbf06ece839c9816b633c8234aa
   - package: space.subread.anki
     signature:
       - fingerprint: E4:6F:72:EF:28:C7:94:89:CA:D0:F1:EE:E6:0C:BF:7F:D3:F2:9B:5B:FF:1B:B1:D8:2B:AB:1E:30:42:7F:F4:4F
@@ -38523,6 +39547,19 @@ packages:
             issue: GH-2726
             apk:
               sha256: 342db018dd0b04df4551b7e7364aae67fd5dcca81a702b5300a6bc4badcf151c
+  - package: website.leifs.delta
+    signature:
+      - fingerprint: E0:72:D5:B7:6D:41:33:D8:5B:76:26:33:A7:50:87:18:48:F4:1C:ED:3D:6D:72:82:33:91:08:E9:BE:D1:5E:2E
+        sources:
+          - name: Direct APK Link
+            issue: GH-5308
+            apk:
+              sha256: 4097f65a2a7555d648cac5f8df55d18641ee4cf25c0e436e076b0dd3dd5ff346
+              link: https://github.com/Delta-Icons/android/releases/download/v2.19.0/delta-gplay-v2.19.0.apk
+          - name: Google Play
+            issue: GH-5308
+            apk:
+              sha256: d8fb420fa6c96da9496df4163190477ca9235fcfbcbdeef95e6f76b7f693a4fc
   - package: website.leifs.delta.foss
     signature:
       - fingerprint: E0:72:D5:B7:6D:41:33:D8:5B:76:26:33:A7:50:87:18:48:F4:1C:ED:3D:6D:72:82:33:91:08:E9:BE:D1:5E:2E
@@ -38607,6 +39644,15 @@ packages:
             issue: GH-1428
             apk:
               sha256: d17c55a0ae869ca51fbbc9356e718f5329762be85582af4ea0f38e0d986ca7d5
+  - package: wseemann.media.romote
+    signature:
+      - fingerprint: B1:3D:1A:1B:81:A3:C7:7D:9C:C3:B9:7B:AC:58:28:F3:E9:8F:42:AA:81:4F:1B:CD:23:C7:CB:62:94:5E:92:E3
+        sources:
+          - name: Direct APK Link
+            issue: GH-5643
+            apk:
+              sha256: 32ffd84418863a2b2ef202849d063edd26cab49e512137d890e995414fa7a3ca
+              link: https://github.com/wseemann/RoMote/releases/download/v2.2.0/RoMote-2.2.0.apk
   - package: wsj.reader_sp
     signature:
       - fingerprint: 23:BB:0C:D3:B5:FB:C3:FD:D4:F8:69:B2:C4:23:EF:79:EA:25:FF:7C:54:B0:6E:A2:9C:CD:49:47:2F:66:45:1F
